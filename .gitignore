@@ -2,3 +2,5 @@ figma/frames/
 figma/sheets/
 figma/*.json
 .DS_Store
+.superpowers/
+build/
