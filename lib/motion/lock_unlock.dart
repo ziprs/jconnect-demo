@@ -49,18 +49,24 @@ class _LockPainter extends CustomPainter {
       ..lineTo(c.dx - shackleW / 2, body.top - s * .1)
       ..arcToPoint(Offset(c.dx + shackleW / 2, body.top - s * .1), radius: Radius.circular(shackleW / 2))
       ..lineTo(c.dx + shackleW / 2, body.top + s * .02);
-    canvas.drawPath(sh, Paint()
-      ..color = gold.withValues(alpha: 1)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * .065
-      ..strokeCap = StrokeCap.round);
+    canvas.drawPath(
+      sh,
+      Paint()
+        ..color = gold.withValues(alpha: 1)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = s * .065
+        ..strokeCap = StrokeCap.round,
+    );
     canvas.restore();
     // badan
     canvas.drawRRect(
       body,
       Paint()
-        ..shader = LinearGradient(colors: [Color.lerp(gold, white, .25)!, orange], begin: Alignment.topLeft, end: Alignment.bottomRight)
-            .createShader(body.outerRect),
+        ..shader = LinearGradient(
+          colors: [Color.lerp(gold, white, .25)!, orange],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ).createShader(body.outerRect),
     );
     // titik kode di badan
     for (var i = 0; i < 4; i++) {
@@ -70,7 +76,10 @@ class _LockPainter extends CustomPainter {
     final bc = Offset(body.right - s * .02, body.bottom - s * .02);
     canvas.drawCircle(bc, s * .065, Paint()..color = Color.lerp(badge, const Color(0xFF289672), a.value.clamp(0.0, 1.0))!);
     final tp = TextPainter(
-      text: TextSpan(text: a.value > .5 ? '✓' : '?', style: TextStyle(color: white, fontSize: s * .08, fontWeight: FontWeight.w800)),
+      text: TextSpan(
+        text: a.value > .5 ? '✓' : '?',
+        style: TextStyle(color: white, fontSize: s * .08, fontWeight: FontWeight.w800),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
     tp.paint(canvas, bc - Offset(tp.width / 2, tp.height / 2));

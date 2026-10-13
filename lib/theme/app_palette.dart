@@ -111,10 +111,10 @@ class AppPalette {
   );
 
   static AppPalette of(ThemeVariant v) => switch (v) {
-        ThemeVariant.hijau => hijau,
-        ThemeVariant.merah => merah,
-        ThemeVariant.emas => emas,
-      };
+    ThemeVariant.hijau => hijau,
+    ThemeVariant.merah => merah,
+    ThemeVariant.emas => emas,
+  };
 }
 
 /// Palette disimpan sebagai ThemeExtension agar bisa diakses `context.pal`.

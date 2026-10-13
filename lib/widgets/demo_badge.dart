@@ -20,10 +20,7 @@ class DemoBadge extends StatelessWidget {
         child: Center(
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-            decoration: BoxDecoration(
-              color: pal.gold.withValues(alpha: .92),
-              borderRadius: BorderRadius.circular(20),
-            ),
+            decoration: BoxDecoration(color: pal.gold.withValues(alpha: .92), borderRadius: BorderRadius.circular(20)),
             child: Text(
               'MODE DEMO',
               style: AppText.caption.copyWith(color: pal.text, fontWeight: FontWeight.w800, letterSpacing: .8, fontSize: 9),

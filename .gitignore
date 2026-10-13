@@ -4,3 +4,4 @@ figma/*.json
 .DS_Store
 .superpowers/
 build/
+test_tools/shots/

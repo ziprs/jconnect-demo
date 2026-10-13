@@ -13,19 +13,22 @@ class BrandBackground extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.pal;
-    return Stack(fit: StackFit.expand, children: [
-      DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [p.surface, p.primarySoft, p.primary.withValues(alpha: .55)],
-            stops: const [0, .55, 1],
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [p.surface, p.primarySoft, p.primary.withValues(alpha: .55)],
+              stops: const [0, .55, 1],
+            ),
           ),
         ),
-      ),
-      AppImage(asset, fit: BoxFit.cover),
-      child,
-    ]);
+        AppImage(asset, fit: BoxFit.cover),
+        child,
+      ],
+    );
   }
 }

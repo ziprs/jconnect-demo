@@ -18,17 +18,27 @@ Future<T?> showJcSheet<T>(BuildContext context, {String? title, required WidgetB
       top: false,
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(ctx).height * .85),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          const SizedBox(height: 10),
-          Center(child: Container(width: 48, height: 5, decoration: BoxDecoration(color: p.border, borderRadius: BorderRadius.circular(3)))),
-          if (title != null)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
-              child: Text(title, style: AppText.h2.copyWith(color: p.textBody)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            const SizedBox(height: 10),
+            Center(
+              child: Container(
+                width: 48,
+                height: 5,
+                decoration: BoxDecoration(color: p.border, borderRadius: BorderRadius.circular(3)),
+              ),
             ),
-          Flexible(child: builder(ctx)),
-          const SizedBox(height: 12),
-        ]),
+            if (title != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 18, 16, 8),
+                child: Text(title, style: AppText.h2.copyWith(color: p.textBody)),
+              ),
+            Flexible(child: builder(ctx)),
+            const SizedBox(height: 12),
+          ],
+        ),
       ),
     ),
   );

@@ -10,8 +10,7 @@ class TransferRules {
   static const msgLimit = 'Melebihi limit per transaksi';
   static const msgSame = 'Rekening Sumber dan Tujuan tidak boleh sama';
 
-  static int feeFor(TransferKind kind, TransferMethod? method) =>
-      kind == TransferKind.onUs ? 0 : (method ?? TransferMethod.biFast).fee;
+  static int feeFor(TransferKind kind, TransferMethod? method) => kind == TransferKind.onUs ? 0 : (method ?? TransferMethod.biFast).fee;
 
   static String? validateAccountNumber(String n) {
     final d = n.trim();
@@ -20,12 +19,7 @@ class TransferRules {
     return null;
   }
 
-  static String? validateAmount({
-    required int amount,
-    required int balance,
-    required TransferKind kind,
-    TransferMethod? method,
-  }) {
+  static String? validateAmount({required int amount, required int balance, required TransferKind kind, TransferMethod? method}) {
     if (amount < minAmount) return msgMin;
     if (kind == TransferKind.offUs && amount > (method ?? TransferMethod.biFast).limitPerTrx) return msgLimit;
     if (amount + feeFor(kind, method) > balance) return msgBalance;

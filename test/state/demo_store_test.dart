@@ -48,12 +48,14 @@ void main() {
     final s = DemoStore();
     s.commitTransfer(_draft());
     s.addFavorite(name: 'X Y', bankCode: 'BCA', number: '9999999999');
-    s.toggleBalanceHidden();
+    s.toggleBalanceHidden('simpeda');
+    s.toggleBalanceHidden('siklus');
     s.reset();
     expect(s.accountById('siklus').balance, 15000000);
     expect(s.txns, isEmpty);
     expect(s.contacts.length, DemoSeed.contacts.length);
-    expect(s.balanceHidden, isFalse);
+    expect(s.isBalanceHidden('simpeda'), isFalse);
+    expect(s.isBalanceHidden('siklus'), isTrue);
   });
 
   test('addFavorite menambah kontak baru favorit, atau menandai kontak lama', () {

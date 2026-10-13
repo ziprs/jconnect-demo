@@ -39,7 +39,15 @@ class ConfettiBurst extends StatelessWidget {
 }
 
 class _Part {
-  const _Part({required this.vx, required this.vy, required this.spin, required this.w, required this.h, required this.color, required this.circle});
+  const _Part({
+    required this.vx,
+    required this.vy,
+    required this.spin,
+    required this.w,
+    required this.h,
+    required this.color,
+    required this.circle,
+  });
   final double vx, vy, spin, w, h;
   final Color color;
   final bool circle;
@@ -70,7 +78,10 @@ class _ConfettiPainter extends CustomPainter {
       if (p.circle) {
         canvas.drawCircle(Offset.zero, p.h * .7, paint);
       } else {
-        canvas.drawRRect(RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: p.w, height: p.h), const Radius.circular(1.2)), paint);
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(Rect.fromCenter(center: Offset.zero, width: p.w, height: p.h), const Radius.circular(1.2)),
+          paint,
+        );
       }
       canvas.restore();
     }

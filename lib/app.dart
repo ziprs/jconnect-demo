@@ -46,5 +46,4 @@ class _JConnectDemoAppState extends State<JConnectDemoApp> {
       ),
     );
   }
-
 }

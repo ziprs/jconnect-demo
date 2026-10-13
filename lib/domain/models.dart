@@ -4,50 +4,50 @@ enum TransferMethod { biFast, online, skn, rtgs }
 
 extension TransferMethodInfo on TransferMethod {
   String get label => switch (this) {
-        TransferMethod.biFast => 'BI Fast',
-        TransferMethod.online => 'Online Transfer',
-        TransferMethod.skn => 'SKN',
-        TransferMethod.rtgs => 'RTGS',
-      };
+    TransferMethod.biFast => 'BI Fast',
+    TransferMethod.online => 'Online Transfer',
+    TransferMethod.skn => 'SKN',
+    TransferMethod.rtgs => 'RTGS',
+  };
 
   /// Label singkat untuk resi/konfirmasi.
   String get shortLabel => switch (this) {
-        TransferMethod.biFast => 'BI-Fast',
-        TransferMethod.online => 'Online',
-        TransferMethod.skn => 'SKN',
-        TransferMethod.rtgs => 'RTGS',
-      };
+    TransferMethod.biFast => 'BI-Fast',
+    TransferMethod.online => 'Online',
+    TransferMethod.skn => 'SKN',
+    TransferMethod.rtgs => 'RTGS',
+  };
 
   int get fee => switch (this) {
-        TransferMethod.biFast => 2500,
-        TransferMethod.online => 6500,
-        TransferMethod.skn => 2900,
-        TransferMethod.rtgs => 30000,
-      };
+    TransferMethod.biFast => 2500,
+    TransferMethod.online => 6500,
+    TransferMethod.skn => 2900,
+    TransferMethod.rtgs => 30000,
+  };
 
   int get limitPerTrx => switch (this) {
-        TransferMethod.biFast => 250000000,
-        TransferMethod.online => 250000000,
-        TransferMethod.skn => 1000000000,
-        TransferMethod.rtgs => 10000000000,
-      };
+    TransferMethod.biFast => 250000000,
+    TransferMethod.online => 250000000,
+    TransferMethod.skn => 1000000000,
+    TransferMethod.rtgs => 10000000000,
+  };
 
   int get limitDaily => switch (this) {
-        TransferMethod.biFast => 500000000,
-        TransferMethod.online => 1000000000,
-        TransferMethod.skn => 10000000000,
-        TransferMethod.rtgs => 10000000000,
-      };
+    TransferMethod.biFast => 500000000,
+    TransferMethod.online => 1000000000,
+    TransferMethod.skn => 10000000000,
+    TransferMethod.rtgs => 10000000000,
+  };
 
   /// Teks keterangan persis seperti sheet Metode Transfer di Figma.
   List<String> get descLines => switch (this) {
-        TransferMethod.biFast => const ['Diterima Realtime 24/7'],
-        TransferMethod.online => const ['Langsung diproses dan diterima'],
-        TransferMethod.skn || TransferMethod.rtgs => const [
-            'Tersedia Jam 06.30 - 16.30 WIB Pada Hari Kerja',
-            'Transaksi diluar waktu tersebut akan diproses pada hari kerja',
-          ],
-      };
+    TransferMethod.biFast => const ['Diterima Realtime 24/7'],
+    TransferMethod.online => const ['Langsung diproses dan diterima'],
+    TransferMethod.skn || TransferMethod.rtgs => const [
+      'Tersedia Jam 06.30 - 16.30 WIB Pada Hari Kerja',
+      'Transaksi diluar waktu tersebut akan diproses pada hari kerja',
+    ],
+  };
 }
 
 class Account {
@@ -70,14 +70,14 @@ class Account {
   final String cardAsset;
 
   Account copyWith({int? balance}) => Account(
-        id: id,
-        product: product,
-        shortName: shortName,
-        number: number,
-        holder: holder,
-        balance: balance ?? this.balance,
-        cardAsset: cardAsset,
-      );
+    id: id,
+    product: product,
+    shortName: shortName,
+    number: number,
+    holder: holder,
+    balance: balance ?? this.balance,
+    cardAsset: cardAsset,
+  );
 }
 
 class Bank {

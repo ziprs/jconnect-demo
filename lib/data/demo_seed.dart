@@ -54,13 +54,32 @@ class DemoSeed {
   ];
 
   static const fictionalNames = <String>[
-    'Rizky Ramadhan', 'Nur Aisyah Putri', 'Dimas Saputra', 'Fitri Handayani', 'Yoga Prasetyo',
-    'Wulan Sari', 'Lestari Wulandari', 'Arif Setiawan', 'Maya Anggraini', 'Fajar Nugroho',
-    'Indah Permatasari', 'Teguh Wibowo', 'Ayu Kusumawati', 'Reza Firmansyah', 'Novi Rahmawati',
-    'Bayu Aditya', 'Citra Ramadhani', 'Eko Purnomo', 'Putri Ayuningtyas', 'Galih Pamungkas',
+    'Rizky Ramadhan',
+    'Nur Aisyah Putri',
+    'Dimas Saputra',
+    'Fitri Handayani',
+    'Yoga Prasetyo',
+    'Wulan Sari',
+    'Lestari Wulandari',
+    'Arif Setiawan',
+    'Maya Anggraini',
+    'Fajar Nugroho',
+    'Indah Permatasari',
+    'Teguh Wibowo',
+    'Ayu Kusumawati',
+    'Reza Firmansyah',
+    'Novi Rahmawati',
+    'Bayu Aditya',
+    'Citra Ramadhani',
+    'Eko Purnomo',
+    'Putri Ayuningtyas',
+    'Galih Pamungkas',
   ];
 
   static const purposes = <String>['Investasi', 'Pemindahan Dana', 'Pembelian', 'Lainnya'];
+
+  /// Seperti Figma: kartu kedua (SIKLUS) tampil dengan saldo tersembunyi.
+  static const initiallyHiddenBalances = {'siklus'};
 
   static const poinUndian = 210;
   static const poinHadiah = 500;

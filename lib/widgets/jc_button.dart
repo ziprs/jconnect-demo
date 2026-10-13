@@ -54,10 +54,19 @@ class JcButton extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 20),
         child: loading
             ? SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: fg))
-            : Row(mainAxisSize: MainAxisSize.min, children: [
-                if (icon != null) ...[Icon(icon, size: 18, color: fg), const SizedBox(width: 8)],
-                Flexible(child: Text(label, style: AppText.bodyBold.copyWith(color: fg), overflow: TextOverflow.ellipsis)),
-              ]),
+            : Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[Icon(icon, size: 18, color: fg), const SizedBox(width: 8)],
+                  Flexible(
+                    child: Text(
+                      label,
+                      style: AppText.bodyBold.copyWith(color: fg),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
       ),
     );
   }

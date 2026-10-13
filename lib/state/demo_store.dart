@@ -46,7 +46,7 @@ class DemoStore extends ChangeNotifier {
   late List<Contact> _contacts;
   final List<Txn> _txns = [];
   final Map<String, Txn> _byDraft = {};
-  bool _balanceHidden = false;
+  final Set<String> _hidden = {};
   String? _lastTxnId;
   int _seq = 0;
 
@@ -59,7 +59,9 @@ class DemoStore extends ChangeNotifier {
     _contacts = List.of(DemoSeed.contacts);
     _txns.clear();
     _byDraft.clear();
-    _balanceHidden = false;
+    _hidden
+      ..clear()
+      ..addAll(DemoSeed.initiallyHiddenBalances);
     _lastTxnId = null;
   }
 
@@ -67,7 +69,7 @@ class DemoStore extends ChangeNotifier {
   List<Contact> get contacts => List.unmodifiable(_contacts);
   List<Contact> get favorites => _contacts.where((c) => c.favorite).toList();
   List<Txn> get txns => List.unmodifiable(_txns);
-  bool get balanceHidden => _balanceHidden;
+  bool isBalanceHidden(String accountId) => _hidden.contains(accountId);
   String? get lastTxnId => _lastTxnId;
 
   bool get soundOn => _soundOn;
@@ -134,8 +136,7 @@ class DemoStore extends ChangeNotifier {
     return '${ms.substring(ms.length - 10)}${(_seq++ % 90 + 10)}';
   }
 
-  bool isFavorite(String bankCode, String number) =>
-      _contacts.any((c) => c.bankCode == bankCode && c.number == number && c.favorite);
+  bool isFavorite(String bankCode, String number) => _contacts.any((c) => c.bankCode == bankCode && c.number == number && c.favorite);
 
   void addFavorite({required String name, required String bankCode, required String number}) {
     final i = _contacts.indexWhere((c) => c.bankCode == bankCode && c.number == number);
@@ -154,8 +155,8 @@ class DemoStore extends ChangeNotifier {
     notifyListeners();
   }
 
-  void toggleBalanceHidden() {
-    _balanceHidden = !_balanceHidden;
+  void toggleBalanceHidden(String accountId) {
+    if (!_hidden.remove(accountId)) _hidden.add(accountId);
     notifyListeners();
   }
 

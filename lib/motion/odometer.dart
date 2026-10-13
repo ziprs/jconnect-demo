@@ -15,6 +15,7 @@ class Odometer extends StatefulWidget {
     this.prefix = true,
     this.hidden = false,
     this.startFromZero = false,
+    this.from,
   });
 
   final int value;
@@ -24,12 +25,15 @@ class Odometer extends StatefulWidget {
   final bool hidden;
   final bool startFromZero;
 
+  /// Nilai awal animasi pertama (mis. saldo yang terakhir dilihat).
+  final int? from;
+
   @override
   State<Odometer> createState() => _OdometerState();
 }
 
 class _OdometerState extends State<Odometer> {
-  late int _from = widget.startFromZero ? 0 : widget.value;
+  late int _from = widget.from ?? (widget.startFromZero ? 0 : widget.value);
 
   @override
   void didUpdateWidget(covariant Odometer old) {
@@ -39,8 +43,7 @@ class _OdometerState extends State<Odometer> {
 
   @override
   Widget build(BuildContext context) {
-    final style = (widget.style ?? DefaultTextStyle.of(context).style)
-        .copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
+    final style = (widget.style ?? DefaultTextStyle.of(context).style).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 350),
       transitionBuilder: (child, a) => AnimatedBuilder(
@@ -52,7 +55,7 @@ class _OdometerState extends State<Odometer> {
         ),
       ),
       child: widget.hidden
-          ? Text('${widget.prefix ? 'Rp ' : ''}••••••••', key: const ValueKey('hidden'), style: style)
+          ? Text('• • • • • • • • • •', key: const ValueKey('hidden'), style: style.copyWith(letterSpacing: 0))
           : TweenAnimationBuilder<double>(
               key: const ValueKey('shown'),
               tween: Tween(begin: _from.toDouble(), end: widget.value.toDouble()),
