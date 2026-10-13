@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'motion/sfx.dart';
 import 'router.dart';
 import 'state/demo_store.dart';
+import 'state/transfer_flow.dart';
 import 'theme/app_palette.dart';
 import 'theme/app_theme.dart';
 import 'widgets/demo_badge.dart';
@@ -20,17 +21,22 @@ class JConnectDemoApp extends StatefulWidget {
 
 class _JConnectDemoAppState extends State<JConnectDemoApp> {
   late final GoRouter _router = buildRouter(initialLocation: widget.initialLocation);
+  final TransferFlow _flow = TransferFlow();
 
   @override
   void dispose() {
     _router.dispose();
+    _flow.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: widget.store,
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: widget.store),
+        ChangeNotifierProvider.value(value: _flow),
+      ],
       child: Selector<DemoStore, (ThemeVariant, bool)>(
         selector: (_, s) => (s.themeVariant, s.soundOn),
         builder: (context, v, _) {

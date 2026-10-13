@@ -46,7 +46,7 @@ class JcNavbar extends StatelessWidget {
             padding: EdgeInsets.only(bottom: bottom),
             decoration: BoxDecoration(
               color: p.primary,
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
               boxShadow: [BoxShadow(color: p.shadow, blurRadius: 16, offset: const Offset(0, -2))],
             ),
             child: Row(
@@ -65,12 +65,12 @@ class JcNavbar extends StatelessWidget {
               scale: .9,
               onTap: () => soon('QRIS'),
               child: Container(
-                width: 84,
-                height: 84,
+                width: 81,
+                height: 81,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   color: p.primary,
-                  border: Border.all(color: p.surface, width: 6),
+                  border: Border.all(color: p.surface, width: 7),
                   boxShadow: [BoxShadow(color: p.primary.withValues(alpha: .35), blurRadius: 14, offset: const Offset(0, 4))],
                 ),
                 alignment: Alignment.center,

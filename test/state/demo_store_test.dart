@@ -4,17 +4,17 @@ import 'package:jconnect_demo/domain/models.dart';
 import 'package:jconnect_demo/state/demo_store.dart';
 
 TransferDraft _draft({String id = 'd1', TransferKind kind = TransferKind.offUs, int amount = 100000}) => TransferDraft(
-      draftId: id,
-      kind: kind,
-      bank: kind == TransferKind.onUs ? DemoSeed.bankJatim : DemoSeed.bankByCode('BCA'),
-      toNumber: '2121223434',
-      toName: 'Bagus Santoso',
-      fromAccountId: 'siklus',
-      method: kind == TransferKind.offUs ? TransferMethod.biFast : null,
-      amount: amount,
-      purpose: kind == TransferKind.offUs ? 'Pemindahan Dana' : null,
-      note: 'Bayar sekolah',
-    );
+  draftId: id,
+  kind: kind,
+  bank: kind == TransferKind.onUs ? DemoSeed.bankJatim : DemoSeed.bankByCode('BCA'),
+  toNumber: '2121223434',
+  toName: 'Bagus Santoso',
+  fromAccountId: 'siklus',
+  method: kind == TransferKind.offUs ? TransferMethod.biFast : null,
+  amount: amount,
+  purpose: kind == TransferKind.offUs ? 'Pemindahan Dana' : null,
+  note: 'Bayar sekolah',
+);
 
 void main() {
   test('commitTransfer mengurangi saldo sebesar nominal + biaya dan menambah mutasi di depan', () {

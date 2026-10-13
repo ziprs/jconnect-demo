@@ -65,8 +65,10 @@ void main() {
   group('validateSameAccount', () {
     test('tujuan = rekening sendiri di Bank Jatim ditolak', () {
       final own = DemoSeed.accounts.first;
-      expect(TransferRules.validateSameAccount(own.number, DemoSeed.bankJatim, DemoSeed.accounts),
-          'Rekening Sumber dan Tujuan tidak boleh sama');
+      expect(
+        TransferRules.validateSameAccount(own.number, DemoSeed.bankJatim, DemoSeed.accounts),
+        'Rekening Sumber dan Tujuan tidak boleh sama',
+      );
     });
     test('nomor sama di bank lain tidak dianggap sama', () {
       final own = DemoSeed.accounts.first;
