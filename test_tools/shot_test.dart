@@ -57,7 +57,21 @@ void main() {
       flow.amount = 3500000;
       flow.note = 'Bayar sekolah';
     }
-    await t.pumpWidget(JConnectDemoApp(store: store, initialLocation: route, flow: flow));
+    var loc = route;
+    if (route == '/receipt' || route == '/history') {
+      final f = TransferFlow()..start(store);
+      f.setKind(TransferKind.offUs);
+      f.bank = DemoSeed.bankByCode('BCA');
+      f.method = TransferMethod.biFast;
+      f.purpose = 'Pemindahan Dana';
+      f.toNumber = '2121223434';
+      f.toName = 'Bagus Santoso';
+      f.amount = 3500000;
+      f.note = 'Bayar sekolah';
+      final txn = store.commitTransfer(f.toDraft());
+      loc = route == '/receipt' ? '/transfer/receipt/${txn.id}' : '/history';
+    }
+    await t.pumpWidget(JConnectDemoApp(store: store, initialLocation: loc, flow: flow));
     for (var i = 0; i < at ~/ 100; i++) {
       await t.pump(const Duration(milliseconds: 100));
       if (i % 5 == 0) await t.runAsync(() => Future.delayed(const Duration(milliseconds: 60)));

@@ -43,6 +43,8 @@ class DemoSeed {
 
   static List<Bank> get otherBanks => banks.where((b) => !b.isJatim).toList();
 
+  static Bank bankByName(String name) => banks.firstWhere((b) => b.name == name, orElse: () => bankJatim);
+
   static Bank bankByCode(String code) => banks.firstWhere((b) => b.code == code, orElse: () => bankJatim);
 
   static const contacts = <Contact>[

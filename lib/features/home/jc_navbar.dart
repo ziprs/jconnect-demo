@@ -9,8 +9,11 @@ import '../../widgets/coming_soon_sheet.dart';
 
 /// Navbar bawah hijau dengan tombol QRIS bulat menonjol di tengah.
 class JcNavbar extends StatelessWidget {
-  const JcNavbar({super.key, this.onTryTransfer});
+  const JcNavbar({super.key, this.onTryTransfer, this.onHome});
   final VoidCallback? onTryTransfer;
+
+  /// Bila diisi (mis. dari layar riwayat), "Beranda" kembali ke beranda.
+  final VoidCallback? onHome;
 
   static const barH = 64.0;
 
@@ -21,7 +24,7 @@ class JcNavbar extends StatelessWidget {
     void soon(String n) => showComingSoon(context, n, onTryTransfer: onTryTransfer);
     Widget item(String label, String asset, {bool active = false}) => Expanded(
       child: Pressable(
-        onTap: active ? null : () => soon(label),
+        onTap: active ? onHome : () => soon(label),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
