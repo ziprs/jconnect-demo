@@ -11,8 +11,9 @@ import 'theme/app_theme.dart';
 import 'widgets/demo_badge.dart';
 
 class JConnectDemoApp extends StatefulWidget {
-  const JConnectDemoApp({super.key, required this.store, this.initialLocation = '/'});
+  const JConnectDemoApp({super.key, required this.store, this.initialLocation = '/', this.flow});
   final DemoStore store;
+  final TransferFlow? flow;
   final String initialLocation;
 
   @override
@@ -21,7 +22,7 @@ class JConnectDemoApp extends StatefulWidget {
 
 class _JConnectDemoAppState extends State<JConnectDemoApp> {
   late final GoRouter _router = buildRouter(initialLocation: widget.initialLocation);
-  final TransferFlow _flow = TransferFlow();
+  late final TransferFlow _flow = widget.flow ?? TransferFlow();
 
   @override
   void dispose() {

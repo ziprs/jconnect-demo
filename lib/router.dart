@@ -5,7 +5,10 @@ import 'features/history/history_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/login/login_screen.dart';
 import 'features/splash/splash_screen.dart';
+import 'features/receipt/receipt_screen.dart';
 import 'features/transfer/amount_screen.dart';
+import 'features/transfer/confirm_screen.dart';
+import 'features/transfer/mpin_screen.dart';
 import 'features/transfer/bank_list_screen.dart';
 import 'features/transfer/transfer_form_screen.dart';
 import 'features/transfer/transfer_home_screen.dart';
@@ -25,5 +28,11 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
     GoRoute(path: '/transfer/form', pageBuilder: (_, s) => slidePage(s, const TransferFormScreen())),
     GoRoute(path: '/transfer/banks', pageBuilder: (_, s) => slidePage(s, const BankListScreen())),
     GoRoute(path: '/transfer/amount', pageBuilder: (_, s) => slidePage(s, const AmountScreen())),
+    GoRoute(path: '/transfer/confirm', pageBuilder: (_, s) => slidePage(s, const ConfirmScreen())),
+    GoRoute(path: '/transfer/mpin', pageBuilder: (_, s) => slidePage(s, const MpinScreen())),
+    GoRoute(
+      path: '/transfer/receipt/:id',
+      pageBuilder: (_, s) => fadePage(s, ReceiptScreen(txnId: s.pathParameters['id']!), ms: 500),
+    ),
   ],
 );

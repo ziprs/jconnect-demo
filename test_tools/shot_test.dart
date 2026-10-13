@@ -8,7 +8,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jconnect_demo/app.dart';
 import 'package:jconnect_demo/motion/sfx.dart';
 import 'package:jconnect_demo/motion/tilt_card.dart';
+import 'package:jconnect_demo/data/demo_seed.dart';
+import 'package:jconnect_demo/domain/models.dart';
 import 'package:jconnect_demo/state/demo_store.dart';
+import 'package:jconnect_demo/state/transfer_flow.dart';
 
 const route = String.fromEnvironment('ROUTE', defaultValue: '/home');
 const at = int.fromEnvironment('AT', defaultValue: 2500);
@@ -40,7 +43,21 @@ void main() {
     t.view.physicalSize = Size(390 * 2, tall * 2.0);
     t.view.devicePixelRatio = 2;
     addTearDown(t.view.reset);
-    await t.pumpWidget(JConnectDemoApp(store: DemoStore(), initialLocation: route));
+    final store = DemoStore();
+    final flow = TransferFlow()..start(store);
+    if (route.startsWith('/transfer/') && route != '/transfer/form' && route != '/transfer/banks') {
+      flow.setKind(const String.fromEnvironment('KIND') == 'onus' ? TransferKind.onUs : TransferKind.offUs);
+      if (flow.kind == TransferKind.offUs) {
+        flow.bank = DemoSeed.bankByCode('BCA');
+        flow.method = TransferMethod.biFast;
+        flow.purpose = 'Pemindahan Dana';
+      }
+      flow.toNumber = '2121223434';
+      flow.toName = 'Bagus Santoso';
+      flow.amount = 3500000;
+      flow.note = 'Bayar sekolah';
+    }
+    await t.pumpWidget(JConnectDemoApp(store: store, initialLocation: route, flow: flow));
     for (var i = 0; i < at ~/ 100; i++) {
       await t.pump(const Duration(milliseconds: 100));
       if (i % 5 == 0) await t.runAsync(() => Future.delayed(const Duration(milliseconds: 60)));
