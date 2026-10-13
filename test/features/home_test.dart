@@ -45,7 +45,8 @@ void main() {
     await pumpApp(t, initial: '/home');
     await settle(t, const Duration(seconds: 2));
     await t.tap(find.byKey(const ValueKey('fab-last-txn')));
-    await settle(t);
+    // navbar riwayat punya animasi denyut QRIS yang mulai setelah 1,5 dtk
+    await settle(t, const Duration(seconds: 2));
     expect(find.byKey(const ValueKey('history-screen')), findsOneWidget);
   });
 }
