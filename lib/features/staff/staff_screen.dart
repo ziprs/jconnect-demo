@@ -99,6 +99,7 @@ class _StaffScreenState extends State<StaffScreen> {
                       : Center(
                           child: Pressable(
                             haptic: false,
+                            debounce: false,
                             onTap: () => k == '<'
                                 ? setState(() => _entered = _entered.isEmpty ? '' : _entered.substring(0, _entered.length - 1))
                                 : _digit(k),

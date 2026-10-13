@@ -65,7 +65,8 @@ class _TransferFormScreenState extends State<TransferFormScreen> {
     FocusScope.of(context).unfocus();
     final store = context.read<DemoStore>();
     final number = _no.text.trim();
-    final same = TransferRules.validateSameAccount(number, f.bank!, store.accounts);
+    final bank = f.bank!; // ambil sebelum await: pilihan bisa berubah saat "memeriksa"
+    final same = TransferRules.validateSameAccount(number, bank, store.accounts);
     if (same != null) {
       setState(() => _inlineError = same);
       return;
@@ -85,10 +86,12 @@ class _TransferFormScreenState extends State<TransferFormScreen> {
     }
     final name = TransferRules.resolveName(number, store.contacts);
     f.update(() {
+      f.bank = bank;
+      f.kind = bank.isJatim ? TransferKind.onUs : TransferKind.offUs;
       f.toNumber = number;
       f.toName = name;
     });
-    final ok = await showRecipientSheet(context, name: name, bankName: f.bank!.name, number: number);
+    final ok = await showRecipientSheet(context, name: name, bankName: bank.name, number: number);
     if (ok == true && mounted) context.push('/transfer/amount');
   }
 
@@ -98,108 +101,112 @@ class _TransferFormScreenState extends State<TransferFormScreen> {
     final f = context.watch<TransferFlow>();
     final source = context.select<DemoStore, Account>((s) => s.accountById(f.fromAccountId));
     final isLain = f.kind == TransferKind.offUs;
-    return Scaffold(
-      appBar: const JcAppBar(title: 'Transfer'),
-      body: GestureDetector(
-        onTap: () => FocusScope.of(context).unfocus(),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: RadioCard(label: 'Rekening', selected: true, onTap: () {}),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: RadioCard(label: 'Proxy', selected: false, onTap: () => showComingSoon(context, 'Transfer via Proxy')),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Text('Transfer Ke', style: AppText.bodyBold.copyWith(color: p.text)),
-            const SizedBox(height: 10),
-            Row(
-              children: [
-                Expanded(
-                  child: RadioCard(
-                    label: 'Antar Bank Jatim',
-                    selected: f.kind == TransferKind.onUs,
-                    onTap: () => f.setKind(TransferKind.onUs),
+    // Form dikunci selama "memeriksa" agar pilihan tidak berubah di tengah validasi.
+    return AbsorbPointer(
+      absorbing: _checking,
+      child: Scaffold(
+        appBar: const JcAppBar(title: 'Transfer'),
+        body: GestureDetector(
+          onTap: () => FocusScope.of(context).unfocus(),
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: RadioCard(label: 'Rekening', selected: true, onTap: () {}),
                   ),
-                ),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 260),
-                  curve: Curves.easeOutCubic,
-                  child: f.kind == TransferKind.onUs
-                      ? Padding(
-                          padding: const EdgeInsets.only(left: 10),
-                          child: Pressable(
-                            onTap: () => showComingSoon(context, 'Pindai QR'),
-                            child: const AppImage('assets/images/ic_scan_qr.png', width: 44, height: 44),
-                          ).animate().scaleXY(begin: .4, end: 1, curve: Curves.easeOutBack, duration: 380.ms),
-                        )
-                      : const SizedBox.shrink(),
-                ),
-              ],
-            ),
-            const SizedBox(height: 10),
-            RadioCard(label: 'Antar Bank Lain', selected: isLain, onTap: () => f.setKind(TransferKind.offUs)),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 320),
-              curve: Curves.easeOutCubic,
-              alignment: Alignment.topCenter,
-              child: f.kind == null
-                  ? const SizedBox(width: double.infinity)
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (isLain) ...[
-                          const FieldLabel('Nama Bank'),
-                          SelectField(
-                            key: const ValueKey('field-bank'),
-                            text: f.bank?.name ?? 'Pilih Bank',
-                            placeholder: f.bank == null,
-                            onTap: () => _pickBank(f),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: RadioCard(label: 'Proxy', selected: false, onTap: () => showComingSoon(context, 'Transfer via Proxy')),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              Text('Transfer Ke', style: AppText.bodyBold.copyWith(color: p.text)),
+              const SizedBox(height: 10),
+              Row(
+                children: [
+                  Expanded(
+                    child: RadioCard(
+                      label: 'Antar Bank Jatim',
+                      selected: f.kind == TransferKind.onUs,
+                      onTap: () => f.setKind(TransferKind.onUs),
+                    ),
+                  ),
+                  AnimatedSize(
+                    duration: const Duration(milliseconds: 260),
+                    curve: Curves.easeOutCubic,
+                    child: f.kind == TransferKind.onUs
+                        ? Padding(
+                            padding: const EdgeInsets.only(left: 10),
+                            child: Pressable(
+                              onTap: () => showComingSoon(context, 'Pindai QR'),
+                              child: const AppImage('assets/images/ic_scan_qr.png', width: 44, height: 44),
+                            ).animate().scaleXY(begin: .4, end: 1, curve: Curves.easeOutBack, duration: 380.ms),
+                          )
+                        : const SizedBox.shrink(),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              RadioCard(label: 'Antar Bank Lain', selected: isLain, onTap: () => f.setKind(TransferKind.offUs)),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 320),
+                curve: Curves.easeOutCubic,
+                alignment: Alignment.topCenter,
+                child: f.kind == null
+                    ? const SizedBox(width: double.infinity)
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (isLain) ...[
+                            const FieldLabel('Nama Bank'),
+                            SelectField(
+                              key: const ValueKey('field-bank'),
+                              text: f.bank?.name ?? 'Pilih Bank',
+                              placeholder: f.bank == null,
+                              onTap: () => _pickBank(f),
+                            ),
+                          ],
+                          const FieldLabel('No Rekening'),
+                          DigitField(
+                            key: const ValueKey('field-norek'),
+                            controller: _no,
+                            hint: 'Masukkan no rekening',
+                            onChanged: (_) => setState(() => _inlineError = null),
+                          ),
+                          const FieldLabel('Rekening Sumber'),
+                          SelectField(text: '${_title(source.shortName)} ${source.number}', onTap: () => _pickSource(f)),
+                          AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 250),
+                            child: _inlineError == null
+                                ? const SizedBox(height: 4)
+                                : Align(
+                                    key: ValueKey(_inlineError),
+                                    alignment: Alignment.centerRight,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 6),
+                                      child: Text(_inlineError!, style: AppText.caption.copyWith(color: p.danger, fontSize: 11)),
+                                    ),
+                                  ).animate().shakeX(hz: 5, amount: 4, duration: 400.ms),
                           ),
                         ],
-                        const FieldLabel('No Rekening'),
-                        DigitField(
-                          key: const ValueKey('field-norek'),
-                          controller: _no,
-                          hint: 'Masukkan no rekening',
-                          onChanged: (_) => setState(() => _inlineError = null),
-                        ),
-                        const FieldLabel('Rekening Sumber'),
-                        SelectField(text: '${_title(source.shortName)} ${source.number}', onTap: () => _pickSource(f)),
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 250),
-                          child: _inlineError == null
-                              ? const SizedBox(height: 4)
-                              : Align(
-                                  key: ValueKey(_inlineError),
-                                  alignment: Alignment.centerRight,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 6),
-                                    child: Text(_inlineError!, style: AppText.caption.copyWith(color: p.danger, fontSize: 11)),
-                                  ),
-                                ).animate().shakeX(hz: 5, amount: 4, duration: 400.ms),
-                        ),
-                      ],
-                    ).animate().fadeIn(duration: 300.ms),
-            ),
-            const SizedBox(height: 28),
-            Center(
-              child: JcButton(
-                label: 'Lanjut',
-                style: JcButtonStyle.outline,
-                width: 180,
-                enabled: _ready(f),
-                loading: _checking,
-                onTap: () => _next(f),
+                      ).animate().fadeIn(duration: 300.ms),
               ),
-            ),
-          ],
+              const SizedBox(height: 28),
+              Center(
+                child: JcButton(
+                  label: 'Lanjut',
+                  style: JcButtonStyle.outline,
+                  width: 180,
+                  enabled: _ready(f),
+                  loading: _checking,
+                  onTap: () => _next(f),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

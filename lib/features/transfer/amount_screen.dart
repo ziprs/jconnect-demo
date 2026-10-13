@@ -37,10 +37,12 @@ class AmountScreen extends StatefulWidget {
   State<AmountScreen> createState() => _AmountScreenState();
 }
 
-class _AmountScreenState extends State<AmountScreen> with SingleTickerProviderStateMixin {
+class _AmountScreenState extends State<AmountScreen> with TickerProviderStateMixin {
   late final TextEditingController _amount;
   late final TextEditingController _note;
   late final AnimationController _bump = AnimationController(vsync: this, duration: const Duration(milliseconds: 260));
+  late final AnimationController _roll = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
+  VoidCallback? _rollListener;
 
   @override
   void initState() {
@@ -55,6 +57,7 @@ class _AmountScreenState extends State<AmountScreen> with SingleTickerProviderSt
     _amount.dispose();
     _note.dispose();
     _bump.dispose();
+    _roll.dispose();
     super.dispose();
   }
 
@@ -63,13 +66,14 @@ class _AmountScreenState extends State<AmountScreen> with SingleTickerProviderSt
     if (animate) {
       // nominal bergulir naik ke nilai chip
       final from = parseRupiahDigits(_amount.text);
-      final c = AnimationController(vsync: this, duration: const Duration(milliseconds: 420));
-      final a = CurvedAnimation(parent: c, curve: Curves.easeOutCubic);
-      c.addListener(() {
-        final x = (from + (v - from) * a.value).round();
+      if (_rollListener != null) _roll.removeListener(_rollListener!);
+      _rollListener = () {
+        final x = (from + (v - from) * Curves.easeOutCubic.transform(_roll.value)).round();
         _amount.text = x == 0 ? '' : formatRupiah(x, withPrefix: false);
-      });
-      c.forward().whenComplete(c.dispose);
+      };
+      _roll
+        ..addListener(_rollListener!)
+        ..forward(from: 0);
     }
     _bump.forward(from: 0);
   }

@@ -63,25 +63,29 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final p = context.pal;
-    return Scaffold(
-      key: const ValueKey('login-screen'),
-      body: BrandBackground(
-        child: Stack(
-          children: [
-            SafeArea(
-              child: Column(
-                children: [
-                  const SizedBox(height: 56),
-                  const Hero(tag: 'jc-logo', child: AppImage('assets/images/logo_jconnect_color.png', width: 170)),
-                  const Spacer(),
-                  _card(p),
-                  const SizedBox(height: 18),
-                  _pullStrip(p),
-                ],
+    return PopScope(
+      // halaman akar: back sistem tidak boleh menutup aplikasi demo
+      canPop: false,
+      child: Scaffold(
+        key: const ValueKey('login-screen'),
+        body: BrandBackground(
+          child: Stack(
+            children: [
+              SafeArea(
+                child: Column(
+                  children: [
+                    const SizedBox(height: 56),
+                    const Hero(tag: 'jc-logo', child: AppImage('assets/images/logo_jconnect_color.png', width: 170)),
+                    const Spacer(),
+                    _card(p),
+                    const SizedBox(height: 18),
+                    _pullStrip(p),
+                  ],
+                ),
               ),
-            ),
-            Positioned(top: MediaQuery.paddingOf(context).top + 70, right: 0, child: _lihatSaldoTab(p)),
-          ],
+              Positioned(top: MediaQuery.paddingOf(context).top + 70, right: 0, child: _lihatSaldoTab(p)),
+            ],
+          ),
         ),
       ),
     );

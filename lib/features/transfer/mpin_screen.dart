@@ -130,6 +130,7 @@ class _Keypad extends StatelessWidget {
         child: Pressable(
           scale: .88,
           haptic: false,
+          debounce: false,
           onTap: onTap,
           child: Container(
             width: 64,
