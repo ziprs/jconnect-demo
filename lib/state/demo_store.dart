@@ -1,0 +1,166 @@
+import 'package:flutter/foundation.dart';
+
+import '../data/demo_seed.dart';
+import '../domain/models.dart';
+import '../domain/transfer_rules.dart';
+import '../theme/app_palette.dart';
+
+/// Draf satu alur transfer; dibuat di layar-layar transfer lalu di-commit di MPIN.
+class TransferDraft {
+  const TransferDraft({
+    required this.draftId,
+    required this.kind,
+    required this.bank,
+    required this.toNumber,
+    required this.toName,
+    required this.fromAccountId,
+    required this.method,
+    required this.amount,
+    required this.purpose,
+    required this.note,
+  });
+
+  final String draftId;
+  final TransferKind kind;
+  final Bank bank;
+  final String toNumber;
+  final String toName;
+  final String fromAccountId;
+  final TransferMethod? method;
+  final int amount;
+  final String? purpose;
+  final String note;
+
+  int get fee => TransferRules.feeFor(kind, method);
+  int get total => amount + fee;
+}
+
+/// Seluruh state demo (di memori). [reset] mengembalikan data seed;
+/// pengaturan petugas (suara, idle, tema) sengaja tidak ikut di-reset.
+class DemoStore extends ChangeNotifier {
+  DemoStore() {
+    _seed();
+  }
+
+  late List<Account> _accounts;
+  late List<Contact> _contacts;
+  final List<Txn> _txns = [];
+  final Map<String, Txn> _byDraft = {};
+  bool _balanceHidden = false;
+  String? _lastTxnId;
+  int _seq = 0;
+
+  bool _soundOn = true;
+  int _idleResetSeconds = 90;
+  ThemeVariant _themeVariant = ThemeVariant.hijau;
+
+  void _seed() {
+    _accounts = List.of(DemoSeed.accounts);
+    _contacts = List.of(DemoSeed.contacts);
+    _txns.clear();
+    _byDraft.clear();
+    _balanceHidden = false;
+    _lastTxnId = null;
+  }
+
+  List<Account> get accounts => List.unmodifiable(_accounts);
+  List<Contact> get contacts => List.unmodifiable(_contacts);
+  List<Contact> get favorites => _contacts.where((c) => c.favorite).toList();
+  List<Txn> get txns => List.unmodifiable(_txns);
+  bool get balanceHidden => _balanceHidden;
+  String? get lastTxnId => _lastTxnId;
+
+  bool get soundOn => _soundOn;
+  set soundOn(bool v) {
+    _soundOn = v;
+    notifyListeners();
+  }
+
+  int get idleResetSeconds => _idleResetSeconds;
+  set idleResetSeconds(int v) {
+    _idleResetSeconds = v;
+    notifyListeners();
+  }
+
+  ThemeVariant get themeVariant => _themeVariant;
+  set themeVariant(ThemeVariant v) {
+    _themeVariant = v;
+    notifyListeners();
+  }
+
+  Account accountById(String id) => _accounts.firstWhere((a) => a.id == id);
+
+  Txn? txnById(String id) {
+    for (final t in _txns) {
+      if (t.id == id) return t;
+    }
+    return null;
+  }
+
+  String newDraftId() => 'd${DateTime.now().microsecondsSinceEpoch}-${_seq++}';
+
+  /// Idempoten per [TransferDraft.draftId]: tombol/gesture ganda tidak memotong saldo dua kali.
+  Txn commitTransfer(TransferDraft d) {
+    final existing = _byDraft[d.draftId];
+    if (existing != null) return existing;
+    final i = _accounts.indexWhere((a) => a.id == d.fromAccountId);
+    final acc = _accounts[i];
+    _accounts[i] = acc.copyWith(balance: acc.balance - d.total);
+    final now = DateTime.now();
+    final txn = Txn(
+      id: 't${now.microsecondsSinceEpoch}',
+      kind: d.kind,
+      method: d.method,
+      bankName: d.bank.name,
+      toName: d.toName,
+      toNumber: d.toNumber,
+      fromAccountId: d.fromAccountId,
+      amount: d.amount,
+      fee: d.fee,
+      purpose: d.purpose,
+      note: d.note,
+      time: now,
+      refNo: _refNo(now),
+    );
+    _txns.insert(0, txn);
+    _byDraft[d.draftId] = txn;
+    _lastTxnId = txn.id;
+    notifyListeners();
+    return txn;
+  }
+
+  String _refNo(DateTime t) {
+    final ms = t.millisecondsSinceEpoch.toString();
+    return '${ms.substring(ms.length - 10)}${(_seq++ % 90 + 10)}';
+  }
+
+  bool isFavorite(String bankCode, String number) =>
+      _contacts.any((c) => c.bankCode == bankCode && c.number == number && c.favorite);
+
+  void addFavorite({required String name, required String bankCode, required String number}) {
+    final i = _contacts.indexWhere((c) => c.bankCode == bankCode && c.number == number);
+    if (i >= 0) {
+      _contacts[i] = _contacts[i].copyWith(favorite: true);
+    } else {
+      _contacts.add(Contact(id: 'n${_seq++}', name: name, bankCode: bankCode, number: number, favorite: true));
+    }
+    notifyListeners();
+  }
+
+  void toggleFavorite(String contactId) {
+    final i = _contacts.indexWhere((c) => c.id == contactId);
+    if (i < 0) return;
+    _contacts[i] = _contacts[i].copyWith(favorite: !_contacts[i].favorite);
+    notifyListeners();
+  }
+
+  void toggleBalanceHidden() {
+    _balanceHidden = !_balanceHidden;
+    notifyListeners();
+  }
+
+  void reset() {
+    _seed();
+    notifyListeners();
+  }
+}
