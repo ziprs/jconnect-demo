@@ -5,6 +5,7 @@ import 'features/history/history_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/login/login_screen.dart';
 import 'features/splash/splash_screen.dart';
+import 'features/staff/staff_screen.dart';
 import 'features/receipt/receipt_screen.dart';
 import 'features/transfer/amount_screen.dart';
 import 'features/transfer/confirm_screen.dart';
@@ -24,6 +25,7 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
     GoRoute(path: '/login', pageBuilder: (_, s) => fadePage(s, const LoginScreen(), ms: 700)),
     GoRoute(path: '/home', pageBuilder: (_, s) => fadePage(s, const HomeScreen(), ms: 600)),
     GoRoute(path: '/history', pageBuilder: (_, s) => slidePage(s, const HistoryScreen())),
+    GoRoute(path: '/staff', pageBuilder: (_, s) => slidePage(s, const StaffScreen())),
     GoRoute(path: '/transfer', pageBuilder: (_, s) => expandPage(s, const TransferHomeScreen())),
     GoRoute(path: '/transfer/form', pageBuilder: (_, s) => slidePage(s, const TransferFormScreen())),
     GoRoute(path: '/transfer/banks', pageBuilder: (_, s) => slidePage(s, const BankListScreen())),

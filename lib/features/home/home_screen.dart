@@ -67,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Column(
                       children: [
-                        HomeHeader(onLogoLongPressStart: _staffStart, onLogoLongPressEnd: _staffEnd),
+                        HomeHeader(logoKey: const ValueKey('home-logo'), onLogoLongPressStart: _staffStart, onLogoLongPressEnd: _staffEnd),
                         const SizedBox(height: 80),
                       ],
                     ),

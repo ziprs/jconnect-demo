@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'motion/sfx.dart';
 import 'router.dart';
 import 'state/demo_store.dart';
+import 'state/idle_watcher.dart';
 import 'state/transfer_flow.dart';
 import 'theme/app_palette.dart';
 import 'theme/app_theme.dart';
@@ -47,7 +48,12 @@ class _JConnectDemoAppState extends State<JConnectDemoApp> {
             debugShowCheckedModeBanner: false,
             theme: buildTheme(AppPalette.of(v.$1)),
             routerConfig: _router,
-            builder: (context, child) => Stack(children: [child ?? const SizedBox(), const DemoBadge()]),
+            builder: (context, child) => Stack(
+              children: [
+                IdleWatcher(router: _router, child: child ?? const SizedBox()),
+                const DemoBadge(),
+              ],
+            ),
           );
         },
       ),
