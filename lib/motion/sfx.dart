@@ -5,10 +5,13 @@ import 'package:flutter/services.dart';
 /// Efek suara + haptic. [enabled] diatur dari pengaturan petugas (DemoStore.soundOn).
 class Sfx {
   static bool enabled = true;
+
+  /// Dipaksa diam (dipakai test; plugin audio tidak tersedia di test).
+  static bool forceMute = false;
   static final Map<String, AudioPlayer> _players = {};
 
   static Future<void> _play(String file, {double volume = 1}) async {
-    if (!enabled) return;
+    if (!enabled || forceMute) return;
     try {
       final p = _players.putIfAbsent(file, () => AudioPlayer()..setPlayerMode(PlayerMode.lowLatency));
       await p.stop();
@@ -23,6 +26,6 @@ class Sfx {
 
   static void success() {
     _play('success.wav');
-    HapticFeedback.heavyImpact();
+    if (!forceMute) HapticFeedback.heavyImpact();
   }
 }

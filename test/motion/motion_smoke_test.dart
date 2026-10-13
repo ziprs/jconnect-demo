@@ -19,7 +19,7 @@ Widget _wrap(Widget child) => MaterialApp(theme: buildTheme(AppPalette.hijau), h
 
 void main() {
   setUpAll(() {
-    Sfx.enabled = false;
+    Sfx.forceMute = true;
     TiltCard.sensorsEnabled = false;
   });
 
