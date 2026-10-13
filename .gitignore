@@ -21,3 +21,5 @@ test_tools/shots/
 **/GeneratedPluginRegistrant.*
 figma/cache/
 figma/raw/
+out/*.apk
+out/*.mp4

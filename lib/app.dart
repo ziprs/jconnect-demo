@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -48,11 +49,15 @@ class _JConnectDemoAppState extends State<JConnectDemoApp> {
             debugShowCheckedModeBanner: false,
             theme: buildTheme(AppPalette.of(v.$1)),
             routerConfig: _router,
-            builder: (context, child) => Stack(
-              children: [
-                IdleWatcher(router: _router, child: child ?? const SizedBox()),
-                const DemoBadge(),
-              ],
+            // default: ikon status bar gelap (layar berlatar putih); Beranda menimpanya dengan putih
+            builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+              child: Stack(
+                children: [
+                  IdleWatcher(router: _router, child: child ?? const SizedBox()),
+                  const DemoBadge(),
+                ],
+              ),
             ),
           );
         },
