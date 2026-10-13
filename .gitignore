@@ -19,3 +19,5 @@ test_tools/shots/
 **/android/local.properties
 **/android/app/.cxx/
 **/GeneratedPluginRegistrant.*
+figma/cache/
+figma/raw/
