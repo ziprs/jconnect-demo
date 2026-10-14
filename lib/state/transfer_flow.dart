@@ -2,11 +2,15 @@ import 'package:flutter/foundation.dart';
 
 import '../data/demo_seed.dart';
 import '../domain/models.dart';
+import '../domain/transfer_types.dart';
 import 'demo_store.dart';
 
 /// State satu alur transfer (dari layar Transfer sampai MPIN).
 class TransferFlow extends ChangeNotifier {
   String draftId = '';
+
+  /// Judul layar form (mengikuti jenis transfer yang dipilih).
+  String title = 'Transfer';
   TransferKind? kind;
   Bank? bank;
   String toNumber = '';
@@ -18,7 +22,7 @@ class TransferFlow extends ChangeNotifier {
   String note = '';
 
   /// Mulai alur baru (opsional dari kontak tersimpan).
-  void start(DemoStore store, {Contact? contact}) {
+  void start(DemoStore store, {Contact? contact, TransferType? type}) {
     draftId = store.newDraftId();
     method = null;
     amount = 0;
@@ -34,6 +38,13 @@ class TransferFlow extends ChangeNotifier {
       bank = null;
       kind = null;
       toNumber = '';
+    }
+    title = 'Transfer';
+    if (type != null && type.kind != null) {
+      title = type.title;
+      kind = type.kind;
+      bank = kind == TransferKind.onUs ? DemoSeed.bankJatim : null;
+      method = type.method;
     }
     notifyListeners();
   }

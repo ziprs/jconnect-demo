@@ -92,7 +92,7 @@ class _AmountScreenState extends State<AmountScreen> with TickerProviderStateMix
     final err = _error(f, source);
     final ready = f.amount > 0 && err == null && (!offUs || (f.method != null && f.purpose != null));
     return Scaffold(
-      appBar: const JcAppBar(title: 'Transfer'),
+      appBar: JcAppBar(title: f.title),
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: ListView(

@@ -105,7 +105,7 @@ class _TransferFormScreenState extends State<TransferFormScreen> {
     return AbsorbPointer(
       absorbing: _checking,
       child: Scaffold(
-        appBar: const JcAppBar(title: 'Transfer'),
+        appBar: JcAppBar(title: f.title),
         body: GestureDetector(
           onTap: () => FocusScope.of(context).unfocus(),
           child: ListView(

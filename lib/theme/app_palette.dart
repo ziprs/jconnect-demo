@@ -1,5 +1,15 @@
 import 'package:flutter/material.dart';
 
+const _accents = <Color>[
+  Color(0xFF9B3FB5),
+  Color(0xFFB23E6B),
+  Color(0xFF3D8FE0),
+  Color(0xFFD3AD25),
+  Color(0xFF289672),
+  Color(0xFFF2994A),
+  Color(0xFF7A7A7A),
+];
+
 /// Varian tema. v1 hanya [hijau] yang aktif; [merah] & [emas] menyusul.
 enum ThemeVariant { hijau, merah, emas }
 
@@ -26,6 +36,7 @@ class AppPalette {
     required this.warning,
     required this.shadow,
     required this.scrim,
+    this.accents = _accents,
   });
 
   final Color primary;
@@ -46,6 +57,9 @@ class AppPalette {
   final Color warning;
   final Color shadow;
   final Color scrim;
+
+  /// Warna ikon menu (ungu, magenta, biru, emas, hijau, oranye, abu) — sama di semua tema.
+  final List<Color> accents;
 
   static const hijau = AppPalette(
     primary: Color(0xFF289672),

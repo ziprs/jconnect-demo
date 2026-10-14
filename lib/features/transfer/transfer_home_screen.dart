@@ -15,6 +15,8 @@ import '../../widgets/app_image.dart';
 import '../../widgets/coming_soon_sheet.dart';
 import '../../widgets/jc_app_bar.dart';
 import '../../widgets/jc_button.dart';
+import '../../domain/transfer_types.dart';
+import 'transfer_type_grid.dart';
 import 'transfer_widgets.dart';
 
 /// Layar Transfer: pencarian, tab Favorit / Daftar Transfer, tombol tujuan baru.
@@ -30,6 +32,15 @@ class _TransferHomeScreenState extends State<TransferHomeScreen> {
 
   void _startNew([Contact? c]) {
     context.read<TransferFlow>().start(context.read<DemoStore>(), contact: c);
+    context.push('/transfer/form');
+  }
+
+  void _startType(TransferType t) {
+    if (!t.available) {
+      showComingSoon(context, t.label);
+      return;
+    }
+    context.read<TransferFlow>().start(context.read<DemoStore>(), type: t);
     context.push('/transfer/form');
   }
 
@@ -72,7 +83,19 @@ class _TransferHomeScreenState extends State<TransferHomeScreen> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text('Pilih Jenis Transfer', style: AppText.bodyBold.copyWith(color: p.text)),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 12, 4, 0),
+            child: TransferTypeGrid(onTap: _startType),
+          ),
+          Divider(height: 18, thickness: 6, color: p.divider),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
             child: Row(
               children: [
                 Expanded(
