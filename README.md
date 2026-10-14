@@ -7,17 +7,31 @@ Semua nama, nomor rekening, dan saldo **fiktif**. Aplikasi ini tidak terhubung k
 - Rencana: `docs/superpowers/plans/2026-10-13-jconnect-demo-v1.md`
 - Sumber desain: Figma `J-Connect` halaman "-> Sprint 1". Daftar aset ada di `assets/ASSETS.md`.
 
-## Isi v1
+## Fitur
 - Splash → Login (password terisi otomatis, cukup tekan **Login**) → Beranda lengkap.
-- **Transfer On Us** (Antar Bank Jatim) dan **Off Us** (Antar Bank Lain: BI-FAST, Online, SKN, RTGS). Alurnya: tujuan → penerima → nominal → konfirmasi → MPIN (6 digit apa pun) → resi.
-- Transaksi Terakhir, saldo berkurang dan bergulir, Tambahkan ke Favorit.
+- **Setiap login = sesi baru:** saldo tiap rekening kembali **Rp 1.000.000.000**, riwayat & favorit dikosongkan (juga setelah reset otomatis/idle).
+- **Transfer:** "Pilih Jenis Transfer" (Antar Bank Jatim, BI-FAST, Online, SKN, RTGS; Terjadwal/Proxy/VA segera) → tujuan → penerima → nominal → konfirmasi → MPIN (6 digit apa pun) → resi.
+- **Pembelian/Pembayaran:** Pulsa, Paket Data (operator terdeteksi dari nomor), E-Wallet (OVO/GoPay/DANA/ShopeePay/LinkAja), PLN Token (resi berisi token 20 digit) & Tagihan, PDAM (9 wilayah), BPJS Kesehatan. Menu **Lainnya** membuka **Menu Utama** berisi semua kategori.
+- **QRIS:** tombol tengah navbar → Pindai QR (kamera disimulasikan; QR terdeteksi otomatis / sentuh bingkai) → nominal + tips → resi. "Bayar" menampilkan QR Bayar dengan hitung mundur (kode demo, tidak berlaku).
+- **Tarik Tunai tanpa kartu:** Lainnya → Cardless → Tarik Tunai → resi berisi Kode Transaksi & Batas Waktu (+ QR).
+- **Gaya Hidup → Tiket Wisata:** destinasi sekitar Batu (harga ILUSTRASI) → tanggal & jenis tiket → jumlah pengunjung → Form Pemesanan → resi e-tiket ber-QR. Pesawat/Hotel/Kereta/Kapal/Event segera.
+- Transaksi Terakhir per kategori (Pembelian/Pembayaran/Transfer), Tambahkan ke Favorit.
 - Menu lain menampilkan sheet "Fitur sedang dikembangkan".
+
+### Nomor uji cepat
+| Fitur | Contoh |
+|---|---|
+| Pulsa/Paket/E-Wallet | 081234567890 (Telkomsel), 087889172727 (XL) |
+| PLN | 12345588612 (11–12 digit) |
+| PDAM | wilayah apa pun + 12345678 |
+| BPJS | 8888801234567890 (16 digit, awalan 88888); akhiran 0000 = "Tagihan sudah dibayar" |
+| Transfer | 1234567888 (Bank Jatim), 2121223434 (BCA) |
 
 ## Data demo
 | Rekening | Nomor | Saldo awal |
 |---|---|---|
-| Tabungan SIMPEDA GOLD | 0123567891 | Rp17.081.961 |
-| Tabungan SIKLUS | 0322078200 | Rp15.000.000 |
+| Tabungan SIMPEDA GOLD | 0123567891 | Rp1.000.000.000 |
+| Tabungan SIKLUS | 0322078200 | Rp1.000.000.000 |
 
 - Nomor tujuan **10–16 digit** selalu diterima. Penerimanya mendapat nama fiktif yang selalu sama untuk nomor yang sama.
 - Nomor yang lebih pendek dari 10 digit atau diawali `000` memunculkan pop-up "Nomor Rekening Tidak Ditemukan" (contoh edukasi).
@@ -38,7 +52,8 @@ Semua nama, nomor rekening, dan saldo **fiktif**. Aplikasi ini tidak terhubung k
 ## Menjalankan & build
 ```bash
 flutter pub get
-flutter test                                  # 60+ test (unit, widget, E2E)
+flutter test                                  # 120+ test (unit, widget, E2E)
+flutter test integration_test/bill_demo_test.dart -d <device>   # alur nyata di emulator/HP
 flutter run                                   # ke emulator/HP yang terhubung
 flutter build apk --release                   # → build/app/outputs/flutter-apk/app-release.apk
 ```
