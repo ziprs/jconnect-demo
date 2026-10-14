@@ -1,0 +1,114 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:jconnect_demo/domain/billing.dart';
+
+void main() {
+  group('operator & nomor HP', () {
+    test('deteksi operator dari awalan', () {
+      expect(detectOperator('081234567890'), Operator.telkomsel);
+      expect(detectOperator('085212345678'), Operator.telkomsel);
+      expect(detectOperator('081512345678'), Operator.indosat);
+      expect(detectOperator('085712345678'), Operator.indosat);
+      expect(detectOperator('087889172727'), Operator.xl);
+      expect(detectOperator('083112345678'), Operator.axis);
+      expect(detectOperator('089612345678'), Operator.tri);
+      expect(detectOperator('088112345678'), Operator.smartfren);
+      expect(detectOperator('0700'), isNull);
+      expect(detectOperator('08'), isNull);
+    });
+    test('validasi nomor HP 9–13 digit dan operator dikenal', () {
+      expect(validatePhone('087889172727'), isNull);
+      expect(validatePhone('0878'), msgPhoneLength);
+      expect(validatePhone('08788917272712'), msgPhoneLength);
+      expect(validatePhone('070012345678'), msgPhoneNotFound);
+    });
+  });
+
+  test('harga pulsa = nominal + admin 1.500', () {
+    expect(pulsaNominals, [15000, 20000, 25000, 75000, 100000, 200000]);
+    expect(pulsaAdmin, 1500);
+  });
+
+  test('paket data tersedia untuk setiap operator, harga positif', () {
+    for (final o in Operator.values) {
+      final p = packagesFor(o);
+      expect(p, isNotEmpty, reason: o.name);
+      expect(p.every((x) => x.price > 0 && x.name.isNotEmpty), isTrue);
+    }
+  });
+
+  group('PLN', () {
+    test('validasi ID pelanggan', () {
+      expect(validatePlnId('1234567890'), msgPlnShort);
+      expect(validatePlnId('12345678901'), isNull);
+      expect(validatePlnId('123456789012'), isNull);
+      expect(validatePlnId('1234567890123'), msgPlnNotFound);
+      expect(validatePlnId('00012345678'), msgPlnNotFound);
+    });
+    test('pelanggan & token deterministik, token 20 digit berkelompok', () {
+      final c1 = plnCustomer('12345588612'), c2 = plnCustomer('12345588612');
+      expect(c1.name, c2.name);
+      expect(c1.tariff, startsWith('R1/'));
+      final t = plnToken('12345588612', 100000, 'ref1');
+      expect(t, matches(RegExp(r'^\d{4}-\d{4}-\d{4}-\d{4}-\d{4}$')));
+      expect(plnToken('12345588612', 100000, 'ref1'), t);
+      expect(plnToken('12345588612', 100000, 'ref2'), isNot(t));
+    });
+    test('kWh sebanding nominal', () {
+      expect(plnKwh(100000), greaterThan(plnKwh(50000)));
+    });
+    test('tagihan pascabayar deterministik dan masuk akal', () {
+      final b = plnBill('12345678900');
+      expect(b, plnBill('12345678900'));
+      expect(b.sheets, inInclusiveRange(1, 3));
+      expect(b.amount, greaterThan(50000));
+      expect(b.periods.length, b.sheets);
+    });
+  });
+
+  group('PDAM', () {
+    test('wilayah sesuai Figma', () {
+      expect(pdamRegions.first, 'PDAM Tirta Kanjuruhan Malang');
+      expect(pdamRegions, contains('Kota Surabaya'));
+      expect(pdamRegions.length, 9);
+    });
+    test('validasi ID', () {
+      expect(validatePdamId('123'), msgPdamShort);
+      expect(validatePdamId('00012345'), msgPdamNotFound);
+      expect(validatePdamId('12345678'), isNull);
+    });
+    test('tagihan: total = jumlah tagihan per bulan', () {
+      final b = pdamBill('Kota Surabaya', '12345678');
+      expect(b.months, isNotEmpty);
+      expect(b.amount, b.months.fold<int>(0, (s, m) => s + m.total));
+      for (final m in b.months) {
+        expect(m.total, m.k1 + m.k2 + m.k3 + m.denda + m.usage);
+      }
+    });
+  });
+
+  group('BPJS', () {
+    test('validasi VA', () {
+      expect(validateBpjsVa('8888801234567890'), isNull);
+      expect(validateBpjsVa('1234'), msgBpjsInvalid);
+      expect(validateBpjsVa('1234567890123456'), msgBpjsInvalid);
+      expect(validateBpjsVa('8888801234560000'), msgBpjsPaid);
+    });
+    test('total iuran = peserta × iuran × bulan', () {
+      final b = bpjsBill('8888801234567890', 2);
+      expect(b.total, b.participants * bpjsIuranPerPeserta * 2);
+      expect(b.participants, inInclusiveRange(1, 5));
+    });
+  });
+
+  group('e-wallet', () {
+    test('nominal & validasi', () {
+      expect(ewalletNominals, [50000, 100000, 150000, 200000, 500000, 1000000]);
+      expect(validateEwalletAmount(5000), msgEwalletMin);
+      expect(validateEwalletAmount(15000), isNull);
+      expect(validateEwalletAmount(20000000), msgEwalletMax);
+    });
+    test('nama akun deterministik', () {
+      expect(ewalletAccountName(EWallet.gopay, '081234567890'), ewalletAccountName(EWallet.gopay, '081234567890'));
+    });
+  });
+}

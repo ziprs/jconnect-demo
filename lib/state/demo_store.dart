@@ -131,6 +131,43 @@ class DemoStore extends ChangeNotifier {
     return txn;
   }
 
+  /// Pembelian/pembayaran — idempoten per [BillDraft.draftId], seperti transfer.
+  Txn commitBill(BillDraft d) {
+    final existing = _byDraft[d.draftId];
+    if (existing != null) return existing;
+    final i = _accounts.indexWhere((a) => a.id == d.fromAccountId);
+    final acc = _accounts[i];
+    _accounts[i] = acc.copyWith(balance: acc.balance - d.total);
+    final now = DateTime.now();
+    final txn = Txn(
+      id: 'b${now.microsecondsSinceEpoch}',
+      kind: null,
+      method: null,
+      bankName: d.jenis,
+      toName: d.customerName ?? d.jenis,
+      toNumber: d.customerNo,
+      fromAccountId: d.fromAccountId,
+      amount: d.nominal,
+      fee: d.admin,
+      purpose: null,
+      note: '',
+      time: now,
+      refNo: _refNo(now),
+      category: d.category,
+      billerKey: d.billerKey,
+      billTitle: d.receiptTitle,
+      billSubtitle: d.receiptSubtitle,
+      historyLine: d.historyLine,
+      billRows: d.receiptRows,
+      footer: d.footer,
+    );
+    _txns.insert(0, txn);
+    _byDraft[d.draftId] = txn;
+    _lastTxnId = txn.id;
+    notifyListeners();
+    return txn;
+  }
+
   String _refNo(DateTime t) {
     final ms = t.millisecondsSinceEpoch.toString();
     return '${ms.substring(ms.length - 10)}${(_seq++ % 90 + 10)}';

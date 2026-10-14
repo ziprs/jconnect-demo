@@ -1,5 +1,8 @@
 enum TransferKind { onUs, offUs }
 
+/// Kategori transaksi (tab di Transaksi Terakhir).
+enum TxnCategory { transfer, pembelian, pembayaran }
+
 enum TransferMethod { biFast, online, skn, rtgs }
 
 extension TransferMethodInfo on TransferMethod {
@@ -115,10 +118,19 @@ class Txn {
     required this.time,
     required this.refNo,
     this.status = 'Berhasil',
+    this.category = TxnCategory.transfer,
+    this.billerKey,
+    this.billTitle,
+    this.billSubtitle,
+    this.historyLine,
+    this.billRows = const [],
+    this.footer = const [],
   });
 
   final String id;
-  final TransferKind kind;
+
+  /// null untuk transaksi non-transfer (pembelian/pembayaran).
+  final TransferKind? kind;
   final TransferMethod? method;
   final String bankName;
   final String toName;
@@ -132,5 +144,58 @@ class Txn {
   final String refNo;
   final String status;
 
+  final TxnCategory category;
+  final String? billerKey;
+  final String? billTitle; // "Pembelian Pulsa"
+  final String? billSubtitle; // "087889172727 – XL Axiata"
+  final String? historyLine; // "Pulsa XL Axiata"
+  final List<(String, String)> billRows; // baris detail resi biller
+  final List<String> footer;
+
   int get total => amount + fee;
+}
+
+/// Draf pembelian/pembayaran — dibuat layar biller, ditampilkan di Konfirmasi, di-commit di MPIN.
+class BillDraft {
+  const BillDraft({
+    required this.draftId,
+    required this.category,
+    required this.billerKey,
+    required this.jenis,
+    required this.receiptTitle,
+    required this.receiptSubtitle,
+    required this.historyLine,
+    required this.customerNo,
+    required this.customerName,
+    required this.fromAccountId,
+    required this.nominal,
+    required this.admin,
+    required this.confirmRows,
+    required this.receiptRows,
+    required this.footer,
+    this.rincian = const [],
+    this.totalLabel = 'Total Bayar',
+  });
+
+  final String draftId;
+  final TxnCategory category;
+  final String billerKey;
+  final String jenis; // "Jenis Transaksi" di konfirmasi
+  final String receiptTitle;
+  final String receiptSubtitle;
+  final String historyLine;
+  final String customerNo;
+  final String? customerName;
+  final String fromAccountId;
+  final int nominal;
+  final int admin;
+  final List<(String, String)> confirmRows;
+  final List<(String, String)> receiptRows;
+  final List<String> footer;
+
+  /// Kotak abu "Rincian Tagihan" (PDAM), satu daftar per bulan.
+  final List<List<(String, String)>> rincian;
+  final String totalLabel;
+
+  int get total => nominal + admin;
 }
