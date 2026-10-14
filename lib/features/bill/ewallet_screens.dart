@@ -18,6 +18,7 @@ import '../../widgets/coming_soon_sheet.dart';
 import '../../widgets/jc_app_bar.dart';
 import '../../widgets/jc_button.dart';
 import '../../widgets/jc_popup.dart';
+import '../../widgets/thousands_formatter.dart';
 import '../transfer/transfer_widgets.dart';
 import 'bill_widgets.dart';
 import 'pulsa_screen.dart';
@@ -203,7 +204,7 @@ class _EwalletFormScreenState extends State<EwalletFormScreen> {
               key: const ValueKey('field-other'),
               controller: _other,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(9)],
+              inputFormatters: [LengthLimitingTextInputFormatter(11), ThousandsFormatter()],
               onChanged: (s) => setState(() => _nominal = s.isEmpty ? null : parseRupiahDigits(s)),
               style: AppText.body.copyWith(color: p.text),
               decoration: billInputDecoration(p, 'Rp').copyWith(prefixText: 'Rp  '),

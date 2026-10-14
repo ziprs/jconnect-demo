@@ -24,7 +24,7 @@ import '../transfer/transfer_widgets.dart';
 IconData _icon(String n) => switch (n) {
   'park' => Icons.attractions_rounded,
   'pets' => Icons.pets_rounded,
-  'dino' => Icons.cruelty_free_rounded,
+  'dino' => Icons.forest_rounded,
   'car' => Icons.directions_car_filled_rounded,
   'night' => Icons.nightlife_rounded,
   'eco' => Icons.eco_rounded,

@@ -18,6 +18,7 @@ import '../../widgets/coming_soon_sheet.dart';
 import '../../widgets/jc_app_bar.dart';
 import '../../widgets/jc_button.dart';
 import '../../widgets/jc_popup.dart';
+import '../../widgets/thousands_formatter.dart';
 import '../bill/bill_widgets.dart';
 import '../bill/pulsa_screen.dart';
 import '../transfer/transfer_widgets.dart';
@@ -246,7 +247,7 @@ class _TarikTunaiScreenState extends State<TarikTunaiScreen> {
               key: const ValueKey('field-tarik'),
               controller: _other,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(8)],
+              inputFormatters: [LengthLimitingTextInputFormatter(10), ThousandsFormatter()],
               onChanged: (s) => setState(() => _nominal = s.isEmpty ? null : parseRupiahDigits(s)),
               style: AppText.body.copyWith(color: p.text),
               decoration: billInputDecoration(p, 'Masukkan Nominal').copyWith(prefixText: 'Rp  '),

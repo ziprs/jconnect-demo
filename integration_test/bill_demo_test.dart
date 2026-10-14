@@ -31,6 +31,7 @@ Future<void> _tap(WidgetTester t, Finder f, {int after = 1500}) async {
 }
 
 Future<void> _type(WidgetTester t, String key, String text) async {
+  await _waitFor(t, find.byKey(ValueKey(key)));
   await t.enterText(find.byKey(ValueKey(key)), text);
   await _wait(t, 700);
   FocusManager.instance.primaryFocus?.unfocus();
@@ -39,6 +40,8 @@ Future<void> _type(WidgetTester t, String key, String text) async {
 
 Future<void> _pay(WidgetTester t) async {
   await _tap(t, find.widgetWithText(JcButton, 'Konfirmasi'), after: 1500);
+  await _waitFor(t, find.text('6'));
+  await _wait(t, 600);
   for (var i = 0; i < 6; i++) {
     await t.tap(find.text('${i + 1}').last);
     await _wait(t, 220);

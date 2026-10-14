@@ -67,6 +67,7 @@ class JcNavbar extends StatelessWidget {
             bottom: barH + bottom - 50,
             child: Pressable(
               scale: .9,
+              key: const ValueKey('nav-qris'),
               onTap: () => context.push('/qris'),
               child: Container(
                 width: 81,

@@ -21,6 +21,7 @@ import '../../widgets/coming_soon_sheet.dart';
 import '../../widgets/jc_app_bar.dart';
 import '../../widgets/jc_button.dart';
 import '../../widgets/jc_popup.dart';
+import '../../widgets/thousands_formatter.dart';
 import '../bill/bill_widgets.dart';
 import '../bill/pulsa_screen.dart';
 import '../transfer/transfer_widgets.dart';
@@ -454,7 +455,7 @@ class _QrisPayScreenState extends State<QrisPayScreen> {
               key: const ValueKey('field-qris-amount'),
               controller: _amount,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(9)],
+              inputFormatters: [LengthLimitingTextInputFormatter(11), ThousandsFormatter()],
               onChanged: (_) => setState(() {}),
               style: AppText.title.copyWith(color: p.text),
               decoration: billInputDecoration(p, 'Masukkan Nominal').copyWith(prefixText: 'Rp  '),
@@ -464,7 +465,7 @@ class _QrisPayScreenState extends State<QrisPayScreen> {
               key: const ValueKey('field-qris-tips'),
               controller: _tips,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(7)],
+              inputFormatters: [LengthLimitingTextInputFormatter(9), ThousandsFormatter()],
               onChanged: (_) => setState(() {}),
               style: AppText.body.copyWith(color: p.text),
               decoration: billInputDecoration(p, 'Masukkan Tips (opsional)').copyWith(prefixText: 'Rp  '),

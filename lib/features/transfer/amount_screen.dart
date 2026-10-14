@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -13,23 +12,11 @@ import '../../state/transfer_flow.dart';
 import '../../theme/app_palette.dart';
 import '../../theme/text.dart';
 import '../../widgets/jc_app_bar.dart';
+import '../../widgets/thousands_formatter.dart';
 import '../../widgets/jc_button.dart';
 import 'method_sheet.dart';
 import 'purpose_sheet.dart';
 import 'transfer_widgets.dart';
-
-/// Format ribuan saat mengetik: 1500000 → 1.500.000.
-class _ThousandsFormatter extends TextInputFormatter {
-  @override
-  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
-    final v = parseRupiahDigits(newValue.text);
-    final text = v == 0 ? '' : formatRupiah(v, withPrefix: false);
-    return TextEditingValue(
-      text: text,
-      selection: TextSelection.collapsed(offset: text.length),
-    );
-  }
-}
 
 class AmountScreen extends StatefulWidget {
   const AmountScreen({super.key});
@@ -133,7 +120,7 @@ class _AmountScreenState extends State<AmountScreen> with TickerProviderStateMix
                         key: const ValueKey('field-nominal'),
                         controller: _amount,
                         keyboardType: TextInputType.number,
-                        inputFormatters: [_ThousandsFormatter()],
+                        inputFormatters: [ThousandsFormatter()],
                         onChanged: (s) => _setAmount(f, parseRupiahDigits(s)),
                         style: AppText.h2.copyWith(color: p.text, fontWeight: FontWeight.w600),
                         decoration: InputDecoration(
