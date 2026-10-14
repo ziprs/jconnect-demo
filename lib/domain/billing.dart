@@ -21,13 +21,13 @@ enum Operator { telkomsel, indosat, xl, axis, tri, smartfren }
 
 extension OperatorInfo on Operator {
   String get label => switch (this) {
-        Operator.telkomsel => 'Telkomsel',
-        Operator.indosat => 'Indosat Ooredoo',
-        Operator.xl => 'XL Axiata',
-        Operator.axis => 'AXIS',
-        Operator.tri => 'Tri',
-        Operator.smartfren => 'Smartfren',
-      };
+    Operator.telkomsel => 'Telkomsel',
+    Operator.indosat => 'Indosat Ooredoo',
+    Operator.xl => 'XL Axiata',
+    Operator.axis => 'AXIS',
+    Operator.tri => 'Tri',
+    Operator.smartfren => 'Smartfren',
+  };
 }
 
 const _prefixes = <Operator, List<String>>{
@@ -70,40 +70,40 @@ class DataPackage {
 }
 
 List<DataPackage> packagesFor(Operator o) => switch (o) {
-      Operator.xl => const [
-          DataPackage('XTRA Combo 5GB+5GB, 30 Hari', 59000),
-          DataPackage('Xtra Hotrod Spesial 5GB, 7 Hari', 35000),
-          DataPackage('Xtra Hotrod 10GB, 30 Hari', 65000),
-          DataPackage('XTRA Combo 10GB+10GB, 30 Hari', 89000),
-          DataPackage('XTRA Combo VIP 25GB+35GB, 30 Hari', 150000),
-        ],
-      Operator.telkomsel => const [
-          DataPackage('Internet 3GB, 7 Hari', 25000),
-          DataPackage('Internet OMG! 12GB, 30 Hari', 75000),
-          DataPackage('Internet 25GB, 30 Hari', 100000),
-          DataPackage('Combo Sakti 40GB, 30 Hari', 150000),
-        ],
-      Operator.indosat => const [
-          DataPackage('Freedom Internet 5GB, 30 Hari', 35000),
-          DataPackage('Freedom Internet 15GB, 30 Hari', 65000),
-          DataPackage('Freedom Combo 30GB, 30 Hari', 100000),
-        ],
-      Operator.axis => const [
-          DataPackage('Bronet 4GB, 30 Hari', 30000),
-          DataPackage('Bronet 12GB, 30 Hari', 60000),
-          DataPackage('Bronet 24GB, 60 Hari', 95000),
-        ],
-      Operator.tri => const [
-          DataPackage('Happy 6GB, 7 Hari', 25000),
-          DataPackage('Happy 18GB, 30 Hari', 70000),
-          DataPackage('AlwaysOn 30GB, 30 Hari', 100000),
-        ],
-      Operator.smartfren => const [
-          DataPackage('Unlimited Harian 7 Hari', 30000),
-          DataPackage('Unlimited Nonstop 15GB, 28 Hari', 75000),
-          DataPackage('Kuota 30GB, 28 Hari', 100000),
-        ],
-    };
+  Operator.xl => const [
+    DataPackage('XTRA Combo 5GB+5GB, 30 Hari', 59000),
+    DataPackage('Xtra Hotrod Spesial 5GB, 7 Hari', 35000),
+    DataPackage('Xtra Hotrod 10GB, 30 Hari', 65000),
+    DataPackage('XTRA Combo 10GB+10GB, 30 Hari', 89000),
+    DataPackage('XTRA Combo VIP 25GB+35GB, 30 Hari', 150000),
+  ],
+  Operator.telkomsel => const [
+    DataPackage('Internet 3GB, 7 Hari', 25000),
+    DataPackage('Internet OMG! 12GB, 30 Hari', 75000),
+    DataPackage('Internet 25GB, 30 Hari', 100000),
+    DataPackage('Combo Sakti 40GB, 30 Hari', 150000),
+  ],
+  Operator.indosat => const [
+    DataPackage('Freedom Internet 5GB, 30 Hari', 35000),
+    DataPackage('Freedom Internet 15GB, 30 Hari', 65000),
+    DataPackage('Freedom Combo 30GB, 30 Hari', 100000),
+  ],
+  Operator.axis => const [
+    DataPackage('Bronet 4GB, 30 Hari', 30000),
+    DataPackage('Bronet 12GB, 30 Hari', 60000),
+    DataPackage('Bronet 24GB, 60 Hari', 95000),
+  ],
+  Operator.tri => const [
+    DataPackage('Happy 6GB, 7 Hari', 25000),
+    DataPackage('Happy 18GB, 30 Hari', 70000),
+    DataPackage('AlwaysOn 30GB, 30 Hari', 100000),
+  ],
+  Operator.smartfren => const [
+    DataPackage('Unlimited Harian 7 Hari', 30000),
+    DataPackage('Unlimited Nonstop 15GB, 28 Hari', 75000),
+    DataPackage('Kuota 30GB, 28 Hari', 100000),
+  ],
+};
 
 /// Kode voucher fiktif untuk resi paket data / pulsa.
 String voucherCode(String seed) {
@@ -256,17 +256,19 @@ PdamBill pdamBill(String region, String id, {DateTime? now}) {
   for (var i = count; i >= 1; i--) {
     final d = DateTime(n.year, n.month - i, 1);
     final m3 = 15 + (h ~/ (i * 7)) % 40;
-    months.add(PdamMonth(
-      period: '${d.month.toString().padLeft(2, '0')}/${d.year}',
-      usageM3: m3,
-      standStart: stand.toString().padLeft(8, '0'),
-      standEnd: (stand + m3).toString().padLeft(8, '0'),
-      k1: 0,
-      k2: 0,
-      k3: 0,
-      denda: i > 1 ? 5000 : 0,
-      usage: m3 * 2500 + 15000,
-    ));
+    months.add(
+      PdamMonth(
+        period: '${d.month.toString().padLeft(2, '0')}/${d.year}',
+        usageM3: m3,
+        standStart: stand.toString().padLeft(8, '0'),
+        standEnd: (stand + m3).toString().padLeft(8, '0'),
+        k1: 0,
+        k2: 0,
+        k3: 0,
+        denda: i > 1 ? 5000 : 0,
+        usage: m3 * 2500 + 15000,
+      ),
+    );
     stand += m3;
   }
   return PdamBill(region: region, id: id, name: _fictionalName('pdam$id'), months: months);
@@ -302,21 +304,21 @@ enum EWallet { ovo, gopay, dana, shopeepay, linkaja }
 
 extension EWalletInfo on EWallet {
   String get label => switch (this) {
-        EWallet.ovo => 'OVO',
-        EWallet.gopay => 'GOPAY',
-        EWallet.dana => 'DANA',
-        EWallet.shopeepay => 'ShopeePay',
-        EWallet.linkaja => 'LinkAja',
-      };
+    EWallet.ovo => 'OVO',
+    EWallet.gopay => 'GOPAY',
+    EWallet.dana => 'DANA',
+    EWallet.shopeepay => 'ShopeePay',
+    EWallet.linkaja => 'LinkAja',
+  };
 
   /// Gambar tile di beranda (null = belum ada aset; pakai ikon).
   String? get asset => switch (this) {
-        EWallet.ovo => 'assets/images/ewallet_ovo.png',
-        EWallet.gopay => 'assets/images/ewallet_gopay.png',
-        EWallet.dana => 'assets/images/ewallet_dana.png',
-        EWallet.shopeepay => 'assets/images/ewallet_shopeepay.png',
-        EWallet.linkaja => null,
-      };
+    EWallet.ovo => 'assets/images/ewallet_ovo.png',
+    EWallet.gopay => 'assets/images/ewallet_gopay.png',
+    EWallet.dana => 'assets/images/ewallet_dana.png',
+    EWallet.shopeepay => 'assets/images/ewallet_shopeepay.png',
+    EWallet.linkaja => null,
+  };
 }
 
 const ewalletNominals = [50000, 100000, 150000, 200000, 500000, 1000000];

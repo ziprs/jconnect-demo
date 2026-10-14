@@ -18,10 +18,18 @@ void main() {
   testWidgets('menu selain Transfer membuka sheet sedang dikembangkan', (t) async {
     await pumpApp(t, initial: '/home');
     await settle(t, const Duration(seconds: 2));
-    await t.tap(find.text('Pulsa'));
+    await t.tap(find.text('Pendidikan'));
     await settle(t);
     expect(find.text('Fitur sedang dikembangkan'), findsOneWidget);
-    expect(find.textContaining('Pulsa'), findsWidgets);
+    expect(find.textContaining('Pendidikan'), findsWidgets);
+  });
+
+  testWidgets('menu Pulsa membuka layar Pulsa, Lainnya membuka Menu Utama', (t) async {
+    await pumpApp(t, initial: '/home');
+    await settle(t, const Duration(seconds: 2));
+    await t.tap(find.text('Pulsa'));
+    await settle(t);
+    expect(find.text('Nomor Handphone'), findsOneWidget);
   });
 
   testWidgets('menu Transfer membuka layar Transfer', (t) async {

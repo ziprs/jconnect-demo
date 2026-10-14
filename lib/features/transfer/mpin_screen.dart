@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../domain/models.dart';
 import '../../motion/lock_unlock.dart';
 import '../../motion/pressable.dart';
 import '../../motion/sfx.dart';
@@ -16,7 +17,10 @@ import '../../widgets/jc_app_bar.dart';
 
 /// MPIN 6 digit — demo: angka apa pun diterima.
 class MpinScreen extends StatefulWidget {
-  const MpinScreen({super.key});
+  const MpinScreen({super.key, this.commit});
+
+  /// Aksi saat MPIN benar → mengembalikan transaksi untuk resi. Default: transfer.
+  final Txn Function(BuildContext context)? commit;
   @override
   State<MpinScreen> createState() => _MpinScreenState();
 }
@@ -52,7 +56,7 @@ class _MpinScreenState extends State<MpinScreen> with SingleTickerProviderStateM
     await _unlock.forward();
     await Future.delayed(const Duration(milliseconds: 750));
     if (!mounted) return;
-    final txn = context.read<DemoStore>().commitTransfer(context.read<TransferFlow>().toDraft());
+    final txn = widget.commit?.call(context) ?? context.read<DemoStore>().commitTransfer(context.read<TransferFlow>().toDraft());
     context.go('/transfer/receipt/${txn.id}');
   }
 

@@ -32,6 +32,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _onMenu(MenuItemData m, Rect rect) {
     if (m.label == 'Transfer') return _openTransfer(rect);
+    const routes = {'Pulsa': '/bill/pulsa', 'Paket Data': '/bill/paket', 'Lainnya': '/menu'};
+    final r = routes[m.label];
+    if (r != null) {
+      context.push(r);
+      return;
+    }
     showComingSoon(context, m.label.replaceAll('\n', ' '), onTryTransfer: _openTransfer);
   }
 

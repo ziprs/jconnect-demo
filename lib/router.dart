@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'domain/billing.dart';
+import 'features/bill/bill_confirm_screen.dart';
+import 'features/bill/ewallet_screens.dart';
+import 'features/bill/menu_utama_screen.dart';
+import 'features/bill/pdam_bpjs_screens.dart';
+import 'features/bill/pln_screens.dart';
+import 'features/bill/pulsa_screen.dart';
 import 'features/history/history_screen.dart';
 import 'features/home/home_screen.dart';
 import 'features/login/login_screen.dart';
@@ -13,7 +20,11 @@ import 'features/transfer/mpin_screen.dart';
 import 'features/transfer/bank_list_screen.dart';
 import 'features/transfer/transfer_form_screen.dart';
 import 'features/transfer/transfer_home_screen.dart';
+import 'state/bill_flow.dart';
+import 'state/demo_store.dart';
 import 'widgets/page_transitions.dart';
+
+import 'package:provider/provider.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -35,6 +46,29 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
     GoRoute(
       path: '/transfer/receipt/:id',
       pageBuilder: (_, s) => fadePage(s, ReceiptScreen(txnId: s.pathParameters['id']!), ms: 500),
+    ),
+    GoRoute(path: '/menu', pageBuilder: (_, s) => slidePage(s, const MenuUtamaScreen())),
+    GoRoute(path: '/bill/pulsa', pageBuilder: (_, s) => slidePage(s, const PulsaScreen())),
+    GoRoute(path: '/bill/paket', pageBuilder: (_, s) => slidePage(s, const PulsaScreen(paket: true))),
+    GoRoute(path: '/bill/ewallet', pageBuilder: (_, s) => slidePage(s, const EwalletMenuScreen())),
+    GoRoute(
+      path: '/bill/ewallet/:w',
+      pageBuilder: (_, s) => slidePage(
+        s,
+        EwalletFormScreen(wallet: EWallet.values.firstWhere((w) => w.name == s.pathParameters['w'], orElse: () => EWallet.gopay)),
+      ),
+    ),
+    GoRoute(path: '/bill/pln', pageBuilder: (_, s) => slidePage(s, const PlnMenuScreen())),
+    GoRoute(path: '/bill/pln/token', pageBuilder: (_, s) => slidePage(s, const PlnTokenScreen())),
+    GoRoute(path: '/bill/pln/tagihan', pageBuilder: (_, s) => slidePage(s, const PlnBillScreen())),
+    GoRoute(path: '/bill/pdam', pageBuilder: (_, s) => slidePage(s, const PdamScreen())),
+    GoRoute(path: '/bill/pdam/wilayah', pageBuilder: (_, s) => slidePage(s, const PdamRegionScreen())),
+    GoRoute(path: '/bill/bpjs', pageBuilder: (_, s) => slidePage(s, const BpjsMenuScreen())),
+    GoRoute(path: '/bill/bpjs/kesehatan', pageBuilder: (_, s) => slidePage(s, const BpjsFormScreen())),
+    GoRoute(path: '/bill/confirm', pageBuilder: (_, s) => slidePage(s, const BillConfirmScreen())),
+    GoRoute(
+      path: '/bill/mpin',
+      pageBuilder: (_, s) => slidePage(s, MpinScreen(commit: (ctx) => ctx.read<DemoStore>().commitBill(ctx.read<BillFlow>().draft!))),
     ),
   ],
 );

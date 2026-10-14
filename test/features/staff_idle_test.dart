@@ -72,7 +72,7 @@ void main() {
     final s = DemoStore();
     await pumpApp(t, initial: '/home', store: s);
     await settle(t, const Duration(seconds: 2));
-    await t.tap(find.text('Pulsa'));
+    await t.tap(find.text('Pendidikan'));
     await settle(t);
     expect(find.text('Fitur sedang dikembangkan'), findsOneWidget);
     await t.pump(const Duration(seconds: 92));

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../motion/pressable.dart';
 import '../../theme/app_palette.dart';
@@ -24,7 +25,7 @@ class JcNavbar extends StatelessWidget {
     void soon(String n) => showComingSoon(context, n, onTryTransfer: onTryTransfer);
     Widget item(String label, String asset, {bool active = false}) => Expanded(
       child: Pressable(
-        onTap: active ? onHome : () => soon(label),
+        onTap: active ? onHome : (label == 'Lainnya' ? () => context.push('/menu') : () => soon(label)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

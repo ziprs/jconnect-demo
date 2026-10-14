@@ -30,7 +30,13 @@ void main() {
   // Review #2: ketukan ganda cepat hanya dihitung sekali.
   testWidgets('Pressable mengabaikan ketukan ganda cepat', (t) async {
     var n = 0;
-    await t.pumpWidget(MaterialApp(home: Center(child: Pressable(onTap: () => n++, child: const Text('X')))));
+    await t.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: Pressable(onTap: () => n++, child: const Text('X')),
+        ),
+      ),
+    );
     await t.tap(find.text('X'));
     await t.pump(const Duration(milliseconds: 80));
     await t.tap(find.text('X'));
@@ -42,7 +48,13 @@ void main() {
 
   testWidgets('Pressable(debounce: false) menerima ketukan cepat (keypad MPIN)', (t) async {
     var n = 0;
-    await t.pumpWidget(MaterialApp(home: Center(child: Pressable(debounce: false, onTap: () => n++, child: const Text('X')))));
+    await t.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: Pressable(debounce: false, onTap: () => n++, child: const Text('X')),
+        ),
+      ),
+    );
     for (var i = 0; i < 3; i++) {
       await t.tap(find.text('X'));
       await t.pump(const Duration(milliseconds: 60));

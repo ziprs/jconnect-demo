@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../motion/pressable.dart';
 import '../../theme/app_palette.dart';
@@ -102,10 +103,10 @@ class EwalletSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const items = [
-      ('assets/images/ewallet_ovo.png', 'OVO'),
-      ('assets/images/ewallet_gopay.png', 'GoPay'),
-      ('assets/images/ewallet_dana.png', 'DANA'),
-      ('assets/images/ewallet_shopeepay.png', 'ShopeePay'),
+      ('assets/images/ewallet_ovo.png', 'ovo'),
+      ('assets/images/ewallet_gopay.png', 'gopay'),
+      ('assets/images/ewallet_dana.png', 'dana'),
+      ('assets/images/ewallet_shopeepay.png', 'shopeepay'),
     ];
     return HomeSection(
       index: 1,
@@ -121,7 +122,7 @@ class EwalletSection extends StatelessWidget {
                 for (final (i, e) in items.indexed)
                   Pressable(
                     scale: .92,
-                    onTap: () => showComingSoon(context, 'Isi Ulang ${e.$2}'),
+                    onTap: () => context.push('/bill/ewallet/${e.$2}'),
                     child: AppImage(
                       e.$1,
                       width: 72,

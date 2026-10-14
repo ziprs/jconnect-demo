@@ -32,8 +32,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final p = context.pal;
     final store = context.watch<DemoStore>();
     final q = _q.toLowerCase();
-    // v1 hanya punya transaksi transfer → tab Pembelian/Pembayaran selalu kosong
-    final list = (_tab == 0 || _tab == 3 ? store.txns : <Txn>[])
+    const cats = [null, TxnCategory.pembelian, TxnCategory.pembayaran, TxnCategory.transfer];
+    final list = store.txns
+        .where((t) => cats[_tab] == null || t.category == cats[_tab])
         .where((t) => q.isEmpty || t.toName.toLowerCase().contains(q) || t.toNumber.contains(q) || t.bankName.toLowerCase().contains(q))
         .toList();
     return Scaffold(
@@ -99,6 +100,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               itemCount: _tabs.length,
               separatorBuilder: (_, _) => const SizedBox(width: 8),
               itemBuilder: (_, i) => Pressable(
+                key: ValueKey('htab-${_tabs[i]}'),
                 onTap: () => setState(() => _tab = i),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 220),
@@ -219,16 +221,34 @@ class _TxnCardState extends State<_TxnCard> {
                 shape: BoxShape.circle,
                 border: Border.all(color: p.success, width: 1.4),
               ),
-              child: Icon(Icons.swap_horiz_rounded, color: p.success),
+              child: Icon(
+                switch (t.category) {
+                  TxnCategory.transfer => Icons.swap_horiz_rounded,
+                  TxnCategory.pembelian => Icons.shopping_bag_outlined,
+                  TxnCategory.pembayaran => Icons.receipt_long_outlined,
+                },
+                color: p.success,
+                size: 22,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Transfer', style: AppText.labelBold.copyWith(color: p.text, fontSize: 13)),
-                  Text(t.toName, style: AppText.caption.copyWith(color: p.textBody, fontSize: 11)),
-                  Text('${t.bankName} · ${t.toNumber}', style: AppText.caption.copyWith(color: p.textBody, fontSize: 11)),
+                  Text(switch (t.category) {
+                    TxnCategory.transfer => 'Transfer',
+                    TxnCategory.pembelian => 'Pembelian',
+                    TxnCategory.pembayaran => 'Pembayaran',
+                  }, style: AppText.labelBold.copyWith(color: p.text, fontSize: 13)),
+                  Text(
+                    t.category == TxnCategory.transfer ? t.toName : (t.historyLine ?? t.toName),
+                    style: AppText.caption.copyWith(color: p.textBody, fontSize: 11),
+                  ),
+                  Text(
+                    t.category == TxnCategory.transfer ? '${t.bankName} · ${t.toNumber}' : t.toNumber,
+                    style: AppText.caption.copyWith(color: p.textBody, fontSize: 11),
+                  ),
                   Text(date, style: AppText.caption.copyWith(color: p.textBody, fontSize: 11)),
                 ],
               ),

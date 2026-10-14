@@ -73,7 +73,8 @@ class _ReceiptScreenState extends State<ReceiptScreen> with TickerProviderStateM
       return const Scaffold(key: ValueKey('receipt-screen'));
     }
     final bank = DemoSeed.bankByName(txn.bankName);
-    final fav = store.isFavorite(bank.code, txn.toNumber);
+    final isBill = txn.category != TxnCategory.transfer;
+    final fav = isBill ? store.isBillFavorite(txn.billerKey ?? '', txn.toNumber) : store.isFavorite(bank.code, txn.toNumber);
     final source = store.accountById(txn.fromAccountId);
     return PopScope(
       canPop: false,
@@ -127,8 +128,14 @@ class _ReceiptScreenState extends State<ReceiptScreen> with TickerProviderStateM
             onTap: fav
                 ? null
                 : () {
-                    context.read<DemoStore>().addFavorite(name: txn.toName, bankCode: bank.code, number: txn.toNumber);
-                    showToast(context, '${txn.toName} ditambahkan ke Favorit', icon: Icons.star_rounded);
+                    final store = context.read<DemoStore>();
+                    if (txn.category != TxnCategory.transfer) {
+                      store.addBillFavorite(txn.billerKey ?? '', txn.toNumber);
+                      showToast(context, '${txn.historyLine ?? txn.toNumber} ditambahkan ke Favorit', icon: Icons.star_rounded);
+                    } else {
+                      store.addFavorite(name: txn.toName, bankCode: bank.code, number: txn.toNumber);
+                      showToast(context, '${txn.toName} ditambahkan ke Favorit', icon: Icons.star_rounded);
+                    }
                   },
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 260),
@@ -187,6 +194,7 @@ class _Paper extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.pal;
     final offUs = txn.kind == TransferKind.offUs;
+    final isBill = txn.category != TxnCategory.transfer;
     Widget row(String k, String v, {Widget? trailing}) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
@@ -235,10 +243,14 @@ class _Paper extends StatelessWidget {
                   style: AppText.h2.copyWith(color: p.success),
                 ).animate(delay: 1000.ms).fadeIn().scaleXY(begin: .7, end: 1, curve: Curves.easeOutBack),
                 const SizedBox(height: 4),
-                Text(offUs ? 'Transfer Antar Bank' : 'Transfer Antar Bank Jatim', style: AppText.bodyBold.copyWith(color: p.text)),
+                Text(
+                  isBill ? txn.billTitle! : (offUs ? 'Transfer Antar Bank' : 'Transfer Antar Bank Jatim'),
+                  style: AppText.bodyBold.copyWith(color: p.text),
+                ),
                 const SizedBox(height: 2),
                 Text(
-                  '${source.holder} - ${txn.bankName}',
+                  isBill ? (txn.billSubtitle ?? '') : '${source.holder} - ${txn.bankName}',
+                  textAlign: TextAlign.center,
                   style: AppText.label.copyWith(color: p.text, fontWeight: FontWeight.w600),
                 ),
                 divider,
@@ -250,30 +262,53 @@ class _Paper extends StatelessWidget {
                 row('No Ref', txn.refNo, trailing: copy(txn.refNo)),
                 if (offUs) row('End to End ID', '20${txn.refNo}', trailing: copy('20${txn.refNo}')),
                 divider,
-                row('Nama Penerima', txn.toName),
-                row('Bank Tujuan', txn.bankName),
-                row('Nomor Rekening Tujuan', txn.toNumber),
-                row('Metode Transfer', offUs ? txn.method!.shortLabel : 'Antar Bank Jatim'),
-                if (offUs) row('Tujuan Transaksi', txn.purpose ?? '-'),
-                row('Nominal', formatRupiah(txn.amount)),
-                if (offUs) row('Biaya Admin', formatRupiah(txn.fee)),
+                if (isBill) ...[
+                  for (final (k, v) in txn.billRows) row(k, v),
+                ] else ...[
+                  row('Nama Penerima', txn.toName),
+                  row('Bank Tujuan', txn.bankName),
+                  row('Nomor Rekening Tujuan', txn.toNumber),
+                  row('Metode Transfer', offUs ? txn.method!.shortLabel : 'Antar Bank Jatim'),
+                  if (offUs) row('Tujuan Transaksi', txn.purpose ?? '-'),
+                  row('Nominal', formatRupiah(txn.amount)),
+                  if (offUs) row('Biaya Admin', formatRupiah(txn.fee)),
+                ],
                 divider,
                 row('Rekening Sumber', '********${source.number.substring(source.number.length - 2)}'),
                 row('Nama', source.holder),
-                row('Berita', txn.note.isEmpty ? '-' : txn.note),
+                if (!isBill) row('Berita', txn.note.isEmpty ? '-' : txn.note),
                 divider,
                 Row(
                   children: [
                     Text('Total', style: AppText.body.copyWith(color: p.text)),
-                    const Spacer(),
-                    Odometer(
-                      value: txn.total,
-                      from: 0,
-                      duration: const Duration(milliseconds: 1300),
-                      style: AppText.h1.copyWith(color: p.text),
+                    const SizedBox(width: 12),
+                    // nominal besar (mis. token 50 juta) tidak boleh meluap di HP sempit
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: Odometer(
+                          value: txn.total,
+                          from: 0,
+                          duration: const Duration(milliseconds: 1300),
+                          style: AppText.h1.copyWith(color: p.text),
+                        ),
+                      ),
                     ),
                   ],
                 ),
+                if (txn.footer.isNotEmpty) ...[
+                  const SizedBox(height: 18),
+                  for (final l in txn.footer)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 3),
+                      child: Text(
+                        l,
+                        textAlign: TextAlign.center,
+                        style: AppText.caption.copyWith(color: p.textBody, fontSize: 10.5),
+                      ),
+                    ),
+                ],
               ],
             ),
           ),

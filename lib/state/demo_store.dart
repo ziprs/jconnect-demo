@@ -47,6 +47,7 @@ class DemoStore extends ChangeNotifier {
   final List<Txn> _txns = [];
   final Map<String, Txn> _byDraft = {};
   final Set<String> _hidden = {};
+  final Set<String> _billFav = {};
   String? _lastTxnId;
   int _seq = 0;
 
@@ -59,6 +60,7 @@ class DemoStore extends ChangeNotifier {
     _contacts = List.of(DemoSeed.contacts);
     _txns.clear();
     _byDraft.clear();
+    _billFav.clear();
     _hidden
       ..clear()
       ..addAll(DemoSeed.initiallyHiddenBalances);
@@ -182,6 +184,13 @@ class DemoStore extends ChangeNotifier {
     } else {
       _contacts.add(Contact(id: 'n${_seq++}', name: name, bankCode: bankCode, number: number, favorite: true));
     }
+    notifyListeners();
+  }
+
+  bool isBillFavorite(String billerKey, String customerNo) => _billFav.contains('$billerKey|$customerNo');
+
+  void addBillFavorite(String billerKey, String customerNo) {
+    _billFav.add('$billerKey|$customerNo');
     notifyListeners();
   }
 
