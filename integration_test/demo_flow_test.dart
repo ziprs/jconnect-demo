@@ -55,7 +55,7 @@ void main() {
     await _wait(t, 5000); // gembok terbuka → resi + konfeti
     expect(find.text('Berhasil'), findsOneWidget);
     await _tap(t, find.byKey(const ValueKey('receipt-close')), after: 3500);
-    expect(store.accountById('simpeda').balance, 17081961 - 250000 - 2500);
+    expect(store.accountById('simpeda').balance, 1000000000 - 250000 - 2500);
     await _wait(t, 1500);
   });
 }

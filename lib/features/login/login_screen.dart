@@ -14,6 +14,10 @@ import '../../theme/text.dart';
 import '../../widgets/app_image.dart';
 import '../../widgets/brand_background.dart';
 import '../../widgets/coming_soon_sheet.dart';
+import '../../state/demo_store.dart';
+import '../home/savings_carousel.dart';
+
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -55,7 +59,11 @@ class _LoginScreenState extends State<LoginScreen> {
     });
     Sfx.tap();
     await Future.delayed(const Duration(milliseconds: 750));
-    if (mounted) context.go('/home');
+    if (!mounted) return;
+    // Setiap login = sesi baru: saldo kembali Rp 1 miliar, riwayat & favorit dikosongkan.
+    SavingsCarousel.lastShown.clear();
+    context.read<DemoStore>().reset();
+    context.go('/home');
   }
 
   void _soon(String name) => showComingSoon(context, name);

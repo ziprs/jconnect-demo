@@ -76,7 +76,7 @@ void main() {
       await t.pump(const Duration(milliseconds: 120));
     }
     await settle(t, const Duration(seconds: 4));
-    expect(s.accountById('simpeda').balance, 17081961 - 50000);
+    expect(s.accountById('simpeda').balance, 1000000000 - 50000);
     expect(find.byKey(const ValueKey('receipt-screen')), findsOneWidget);
   });
 }

@@ -24,7 +24,7 @@ void main() {
   test('commitBill memotong nominal + admin dan mencatat kategori', () {
     final s = DemoStore();
     final t = s.commitBill(_draft());
-    expect(s.accountById('simpeda').balance, 17081961 - 26500);
+    expect(s.accountById('simpeda').balance, 1000000000 - 26500);
     expect(t.category, TxnCategory.pembelian);
     expect(t.total, 26500);
     expect(t.billTitle, 'Pembelian Pulsa');

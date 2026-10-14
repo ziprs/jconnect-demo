@@ -22,7 +22,7 @@ void main() {
     var notified = 0;
     s.addListener(() => notified++);
     final t = s.commitTransfer(_draft());
-    expect(s.accountById('siklus').balance, 15000000 - 100000 - 2500);
+    expect(s.accountById('siklus').balance, 1000000000 - 100000 - 2500);
     expect(s.txns.first.id, t.id);
     expect(t.total, 102500);
     expect(s.lastTxnId, t.id);
@@ -35,13 +35,13 @@ void main() {
     final b = s.commitTransfer(_draft());
     expect(a.id, b.id);
     expect(s.txns.length, 1);
-    expect(s.accountById('siklus').balance, 15000000 - 102500);
+    expect(s.accountById('siklus').balance, 1000000000 - 102500);
   });
 
   test('on us tanpa biaya', () {
     final s = DemoStore();
     s.commitTransfer(_draft(kind: TransferKind.onUs, amount: 50000));
-    expect(s.accountById('siklus').balance, 15000000 - 50000);
+    expect(s.accountById('siklus').balance, 1000000000 - 50000);
   });
 
   test('reset mengembalikan seed', () {
@@ -51,7 +51,7 @@ void main() {
     s.toggleBalanceHidden('simpeda');
     s.toggleBalanceHidden('siklus');
     s.reset();
-    expect(s.accountById('siklus').balance, 15000000);
+    expect(s.accountById('siklus').balance, 1000000000);
     expect(s.txns, isEmpty);
     expect(s.contacts.length, DemoSeed.contacts.length);
     expect(s.isBalanceHidden('simpeda'), isFalse);

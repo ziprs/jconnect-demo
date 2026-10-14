@@ -3,6 +3,9 @@ import '../domain/models.dart';
 /// Data awal demo. SEMUA FIKTIF. Nama pelesetan tokoh di Figma sengaja diganti.
 class DemoSeed {
   static const customerName = 'Prita Maharani';
+
+  /// Saldo awal tiap rekening — dikembalikan setiap login agar demo bisa dicoba tanpa batas.
+  static const initialBalance = 1000000000;
   static const username = 'prita.maharani';
 
   static const accounts = <Account>[
@@ -12,7 +15,7 @@ class DemoSeed {
       shortName: 'SIMPEDA',
       number: '0123567891',
       holder: customerName,
-      balance: 17081961,
+      balance: initialBalance,
       cardAsset: 'assets/images/card_simpeda_gold.png',
     ),
     Account(
@@ -21,7 +24,7 @@ class DemoSeed {
       shortName: 'SIKLUS',
       number: '0322078200',
       holder: customerName,
-      balance: 15000000,
+      balance: initialBalance,
       cardAsset: 'assets/images/card_siklus.png',
     ),
   ];

@@ -41,7 +41,7 @@ void main() {
     expect(find.text('Pulsa'), findsWidgets);
     await _confirmAndPay(t);
     expect(find.text('Pembelian Pulsa'), findsOneWidget);
-    expect(s.accountById('simpeda').balance, 17081961 - 26500);
+    expect(s.accountById('simpeda').balance, 1000000000 - 26500);
     expect(s.txns.first.category, TxnCategory.pembelian);
   });
 
@@ -55,7 +55,7 @@ void main() {
     expect(find.text('Nama Paket'), findsOneWidget);
     await _confirmAndPay(t);
     expect(find.text('Pembelian Paket Data'), findsOneWidget);
-    expect(s.accountById('simpeda').balance, 17081961 - packagesFor(Operator.telkomsel).first.price - paketAdmin);
+    expect(s.accountById('simpeda').balance, 1000000000 - packagesFor(Operator.telkomsel).first.price - paketAdmin);
   });
 
   testWidgets('nomor HP operator tak dikenal memunculkan pop-up', (t) async {
@@ -76,7 +76,7 @@ void main() {
     expect(find.text(ewalletAccountName(EWallet.gopay, '081234567890')), findsOneWidget);
     await _confirmAndPay(t);
     expect(find.text('Isi Ulang GOPAY'), findsOneWidget);
-    expect(s.accountById('simpeda').balance, 17081961 - 101000);
+    expect(s.accountById('simpeda').balance, 1000000000 - 101000);
   });
 
   testWidgets('PLN Token: resi menampilkan Stroom/Token 20 digit', (t) async {
@@ -90,7 +90,7 @@ void main() {
     expect(find.text('Pembelian PLN'), findsOneWidget);
     expect(find.text('Stroom/Token'), findsOneWidget);
     expect(find.textContaining(RegExp(r'^\d{4}-\d{4}-\d{4}-\d{4}-\d{4}$')), findsOneWidget);
-    expect(s.accountById('simpeda').balance, 17081961 - 102500);
+    expect(s.accountById('simpeda').balance, 1000000000 - 102500);
   });
 
   testWidgets('PLN Pascabayar: ID kurang → pop-up', (t) async {
@@ -123,7 +123,7 @@ void main() {
     await _confirmAndPay(t);
     expect(find.text('Pembayaran PDAM'), findsOneWidget);
     final b = pdamBill('Kota Surabaya', '12345678');
-    expect(s.accountById('simpeda').balance, 17081961 - b.amount - pdamAdmin);
+    expect(s.accountById('simpeda').balance, 1000000000 - b.amount - pdamAdmin);
   });
 
   testWidgets('BPJS: VA salah → pop-up; VA benar 2 bulan → resi', (t) async {
@@ -141,7 +141,7 @@ void main() {
     await _confirmAndPay(t);
     expect(find.text('Pembayaran BPJS'), findsOneWidget);
     final b = bpjsBill('8888801234567890', 2);
-    expect(s.accountById('simpeda').balance, 17081961 - b.total - bpjsAdmin);
+    expect(s.accountById('simpeda').balance, 1000000000 - b.total - bpjsAdmin);
   });
 
   testWidgets('Menu Utama: dari Lainnya; PDAM aktif, Pajak segera, pencarian', (t) async {

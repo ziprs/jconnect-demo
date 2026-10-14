@@ -39,10 +39,10 @@ void main() {
     await _tap(t, find.widgetWithText(JcButton, 'Konfirmasi'));
     await _mpin(t);
     expect(find.text('Berhasil'), findsOneWidget);
-    expect(s.accountById('simpeda').balance, 17031961);
+    expect(s.accountById('simpeda').balance, 999950000);
     await _tap(t, find.byKey(const ValueKey('receipt-close')), const Duration(seconds: 3));
     expect(find.byKey(const ValueKey('home-screen')), findsOneWidget);
-    expect(find.text('Rp 17.031.961'), findsOneWidget);
+    expect(find.text('Rp 999.950.000'), findsOneWidget);
   });
 
   testWidgets('E2E off us BI-FAST: saldo SIKLUS berkurang nominal + biaya', (t) async {
@@ -71,7 +71,7 @@ void main() {
     await _tap(t, find.widgetWithText(JcButton, 'Konfirmasi'));
     await _mpin(t);
     expect(find.text('Berhasil'), findsOneWidget);
-    expect(s.accountById('siklus').balance, 14897500);
+    expect(s.accountById('siklus').balance, 999897500);
     expect(s.txns.length, 1);
   });
 }

@@ -49,7 +49,7 @@ void main() {
     await settle(t);
     await t.tap(find.text('Ya, Reset'));
     await settle(t, const Duration(milliseconds: 600));
-    expect(s.accountById('simpeda').balance, 17081961);
+    expect(s.accountById('simpeda').balance, 1000000000);
     expect(find.byKey(const ValueKey('splash-screen')), findsOneWidget);
     await settle(t, const Duration(seconds: 4));
   });
@@ -64,7 +64,7 @@ void main() {
     await t.pump(const Duration(seconds: 6));
     await settle(t, const Duration(milliseconds: 600));
     expect(find.byKey(const ValueKey('splash-screen')), findsOneWidget);
-    expect(s.accountById('simpeda').balance, 17081961);
+    expect(s.accountById('simpeda').balance, 1000000000);
     await settle(t, const Duration(seconds: 4));
   });
 

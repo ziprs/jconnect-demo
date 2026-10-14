@@ -11,7 +11,7 @@ void main() {
       expect(find.text(m), findsWidgets, reason: m);
     }
     expect(find.text('Prita Maharani'), findsOneWidget);
-    expect(find.text('Rp 17.081.961'), findsOneWidget);
+    expect(find.text('Rp 1.000.000.000'), findsOneWidget);
     expect(find.text('Jenis Tabungan'), findsOneWidget);
   });
 
@@ -43,10 +43,10 @@ void main() {
   testWidgets('ikon mata menyembunyikan saldo', (t) async {
     await pumpApp(t, initial: '/home');
     await settle(t, const Duration(seconds: 2));
-    expect(find.text('Rp 17.081.961'), findsOneWidget);
+    expect(find.text('Rp 1.000.000.000'), findsOneWidget);
     await t.tap(find.byKey(const ValueKey('eye-simpeda')));
     await settle(t);
-    expect(find.text('Rp 17.081.961'), findsNothing);
+    expect(find.text('Rp 1.000.000.000'), findsNothing);
   });
 
   testWidgets('tombol Transaksi Terakhir membuka riwayat', (t) async {
