@@ -53,6 +53,18 @@ void main() {
     });
   }
 
+  testWidgets('ganti jenis di form menyesuaikan judul dan metode', (t) async {
+    final f = await _openType(t, 'rtgs');
+    await t.tap(find.text('Antar Bank Jatim'));
+    await settle(t, const Duration(milliseconds: 600));
+    expect(f.kind, TransferKind.onUs);
+    expect(find.text('Transfer Antar Bank Jatim'), findsOneWidget);
+    await t.tap(find.text('Antar Bank Lain'));
+    await settle(t, const Duration(milliseconds: 600));
+    expect(find.text('Transfer Antar Bank Lain'), findsOneWidget);
+    expect(f.method, TransferMethod.biFast);
+  });
+
   testWidgets('Transfer ke Tujuan Baru tetap membuka form tanpa jenis terpilih', (t) async {
     final f = TransferFlow();
     await pumpApp(t, initial: '/transfer', flow: f);

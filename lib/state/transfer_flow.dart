@@ -53,7 +53,9 @@ class TransferFlow extends ChangeNotifier {
     if (kind == k) return;
     kind = k;
     bank = k == TransferKind.onUs ? DemoSeed.bankJatim : null;
-    if (k == TransferKind.offUs) method ??= TransferMethod.biFast;
+    // pilihan manual di form → judul umum per jenis; metode kembali ke default BI-FAST
+    title = k == TransferKind.onUs ? 'Transfer Antar Bank Jatim' : 'Transfer Antar Bank Lain';
+    method = k == TransferKind.offUs ? TransferMethod.biFast : null;
     notifyListeners();
   }
 
