@@ -64,7 +64,7 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
     GoRoute(path: '/lifestyle/wisata', pageBuilder: (_, s) => slidePage(s, const WisataScreen())),
     GoRoute(
       path: '/lifestyle/wisata/form',
-      pageBuilder: (_, s) => slidePage(s, WisataFormScreen(order: s.extra! as WisataOrder)),
+      pageBuilder: (_, s) => slidePage(s, s.extra is WisataOrder ? WisataFormScreen(order: s.extra! as WisataOrder) : const WisataScreen()),
     ),
     GoRoute(
       path: '/lifestyle/wisata/:id',

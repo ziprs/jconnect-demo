@@ -378,7 +378,7 @@ const qrisMerchants = <QrisMerchant>[
   ),
   QrisMerchant(name: 'Apotik Farma', city: 'Malang', pan: '936000149929292929', postal: '65111', acquirer: 'Bank BCA', terminal: 'A01'),
   QrisMerchant(
-    name: 'Bakso Arema Cak Man',
+    name: 'Bakso Kembang Arjosari',
     city: 'Malang',
     pan: '936001143344556677',
     postal: '65141',

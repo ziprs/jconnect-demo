@@ -111,11 +111,15 @@ class _BillConfirmScreenState extends State<BillConfirmScreen> {
                 ).animate().fadeIn().slideY(begin: .2, end: 0),
                 const SizedBox(height: 16),
                 Text('Nominal', style: AppText.label.copyWith(color: p.text)),
-                Odometer(
-                  value: d.nominal,
-                  from: 0,
-                  style: AppText.h2.copyWith(color: p.text),
-                  duration: const Duration(milliseconds: 700),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerLeft,
+                  child: Odometer(
+                    value: d.nominal,
+                    from: 0,
+                    style: AppText.h2.copyWith(color: p.text),
+                    duration: const Duration(milliseconds: 700),
+                  ),
                 ),
                 const SizedBox(height: 8),
                 Divider(color: p.divider),

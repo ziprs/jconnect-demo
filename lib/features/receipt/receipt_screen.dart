@@ -125,45 +125,52 @@ class _ReceiptScreenState extends State<ReceiptScreen> with TickerProviderStateM
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
       child: Column(
         children: [
-          Pressable(
-            onTap: fav
-                ? null
-                : () {
-                    final store = context.read<DemoStore>();
-                    if (txn.category != TxnCategory.transfer) {
-                      store.addBillFavorite(txn.billerKey ?? '', txn.toNumber);
-                      showToast(context, '${txn.historyLine ?? txn.toNumber} ditambahkan ke Favorit', icon: Icons.star_rounded);
-                    } else {
-                      store.addFavorite(name: txn.toName, bankCode: bank.code, number: txn.toNumber);
-                      showToast(context, '${txn.toName} ditambahkan ke Favorit', icon: Icons.star_rounded);
-                    }
-                  },
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 260),
-              height: 46,
-              decoration: BoxDecoration(
-                color: fav ? p.primarySoft : p.surface,
-                borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: p.primary, width: 1.2),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 400),
-                    transitionBuilder: (c, a) => ScaleTransition(
-                      scale: CurvedAnimation(parent: a, curve: Curves.elasticOut),
-                      child: c,
+          // transaksi sekali pakai (kode tarik tunai, QRIS, kode booking) tidak perlu difavoritkan
+          if (!const {'tarik', 'qris', 'wisata'}.contains(txn.billerKey)) ...[
+            Pressable(
+              onTap: fav
+                  ? null
+                  : () {
+                      final store = context.read<DemoStore>();
+                      if (txn.category != TxnCategory.transfer) {
+                        store.addBillFavorite(txn.billerKey ?? '', txn.toNumber);
+                        showToast(context, '${txn.historyLine ?? txn.toNumber} ditambahkan ke Favorit', icon: Icons.star_rounded);
+                      } else {
+                        store.addFavorite(name: txn.toName, bankCode: bank.code, number: txn.toNumber);
+                        showToast(context, '${txn.toName} ditambahkan ke Favorit', icon: Icons.star_rounded);
+                      }
+                    },
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 260),
+                height: 46,
+                decoration: BoxDecoration(
+                  color: fav ? p.primarySoft : p.surface,
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: p.primary, width: 1.2),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 400),
+                      transitionBuilder: (c, a) => ScaleTransition(
+                        scale: CurvedAnimation(parent: a, curve: Curves.elasticOut),
+                        child: c,
+                      ),
+                      child: Icon(
+                        fav ? Icons.star_rounded : Icons.star_border_rounded,
+                        key: ValueKey(fav),
+                        color: fav ? p.gold : p.primary,
+                      ),
                     ),
-                    child: Icon(fav ? Icons.star_rounded : Icons.star_border_rounded, key: ValueKey(fav), color: fav ? p.gold : p.primary),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(fav ? 'Tersimpan di Favorit' : 'Tambahkan ke Favorit', style: AppText.bodyBold.copyWith(color: p.primary)),
-                ],
+                    const SizedBox(width: 8),
+                    Text(fav ? 'Tersimpan di Favorit' : 'Tambahkan ke Favorit', style: AppText.bodyBold.copyWith(color: p.primary)),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 10),
+            const SizedBox(height: 10),
+          ],
           Row(
             children: [
               Expanded(

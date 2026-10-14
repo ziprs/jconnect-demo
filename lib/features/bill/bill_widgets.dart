@@ -11,6 +11,7 @@ import '../../state/demo_store.dart';
 import '../../theme/app_palette.dart';
 import '../../theme/text.dart';
 import '../../widgets/app_image.dart';
+import '../../widgets/coming_soon_sheet.dart';
 import '../transfer/source_account_sheet.dart';
 import '../transfer/transfer_widgets.dart';
 
@@ -180,7 +181,10 @@ class RecentBills extends StatelessWidget {
             Expanded(
               child: Text(title, style: AppText.title.copyWith(color: p.textBody)),
             ),
-            Text('Atur', style: AppText.labelBold.copyWith(color: p.primary)),
+            Pressable(
+              onTap: () => showComingSoon(context, 'Atur Daftar'),
+              child: Text('Atur', style: AppText.labelBold.copyWith(color: p.primary)),
+            ),
           ],
         ),
         const SizedBox(height: 4),

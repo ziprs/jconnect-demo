@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jconnect_demo/domain/models.dart';
 import 'package:jconnect_demo/domain/transfer_rules.dart';
@@ -81,5 +82,56 @@ void main() {
     await settle(t, const Duration(seconds: 3));
     expect(f.fromAccountId, 'simpeda');
     expect(f.draft, isNull);
+  });
+
+  testWidgets('QRIS tanpa tips: konfirmasi tidak menampilkan baris Tips', (t) async {
+    await pumpApp(t, initial: '/qris/pay/0');
+    await settle(t);
+    await t.enterText(find.byKey(const ValueKey('field-qris-amount')), '50000');
+    await settle(t, const Duration(milliseconds: 400));
+    await t.tap(find.text('Lanjut'));
+    await settle(t);
+    expect(find.text('Tips'), findsNothing);
+    expect(find.text('Rp 50.000'), findsWidgets);
+  });
+
+  testWidgets('Resi Tarik Tunai tidak menawarkan Tambahkan ke Favorit', (t) async {
+    final s = DemoStore();
+    final f = BillFlow()
+      ..setDraft(BillDraft(
+        draftId: 'tt',
+        category: TxnCategory.tunai,
+        billerKey: 'tarik',
+        jenis: 'Tarik Tunai',
+        receiptTitle: 'Tarik Tunai Tanpa Kartu',
+        receiptSubtitle: 'Kode Transaksi 123456',
+        historyLine: 'Tarik Tunai Tanpa Kartu',
+        customerNo: '123456',
+        customerName: null,
+        fromAccountId: 'simpeda',
+        nominal: 100000,
+        admin: 0,
+        confirmRows: const [],
+        receiptRows: const [],
+        footer: const [],
+      ));
+    final txn = s.commitBill(f.draft!);
+    await pumpApp(t, initial: '/transfer/receipt/${txn.id}', store: s);
+    await settle(t, const Duration(seconds: 3));
+    expect(find.text('Tambahkan ke Favorit'), findsNothing);
+  });
+
+  testWidgets('Form wisata tanpa data pesanan kembali ke daftar wisata (tidak crash)', (t) async {
+    await pumpApp(t, initial: '/lifestyle/wisata/form');
+    await settle(t);
+    expect(find.text('Tiket Wisata'), findsWidgets);
+  });
+
+  testWidgets('ID PLN dibatasi 12 digit', (t) async {
+    await pumpApp(t, initial: '/bill/pln/tagihan');
+    await settle(t);
+    await t.enterText(find.byKey(const ValueKey('field-pln')), '1234567890123');
+    await settle(t, const Duration(milliseconds: 400));
+    expect(find.text('12/12 Numerik'), findsOneWidget);
   });
 }

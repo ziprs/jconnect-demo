@@ -106,7 +106,7 @@ class _PlnIdField extends StatelessWidget {
           key: const ValueKey('field-pln'),
           controller: controller,
           keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(13)],
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(12)],
           onChanged: (_) => onChanged(),
           style: AppText.body.copyWith(color: p.text, letterSpacing: 1),
           decoration: billInputDecoration(p, 'Masukkan ID Pelanggan'),

@@ -96,7 +96,7 @@ class _QrisScanScreenState extends State<QrisScanScreen> with SingleTickerProvid
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              'QR Bayar kini tersedia di Arab Saudi, Malaysia, Thailand, Singapore, Jepang, India, dan Korea Selatan.',
+                              'QR Bayar kini tersedia di Arab Saudi, Malaysia, Thailand, Singapura, Jepang, India, dan Korea Selatan.',
                               style: AppText.caption.copyWith(color: p.text, fontSize: 11),
                             ),
                           ),
@@ -355,7 +355,7 @@ class _QrisPayScreenState extends State<QrisPayScreen> {
       ('ID Terminal', m.terminal),
       ('Kode Negara', 'ID'),
       ('Kode Pos', m.postal),
-      ('Tips', formatRupiah(_tip)),
+      if (_tip > 0) ('Tips', formatRupiah(_tip)),
     ];
     flow.setDraft(
       BillDraft(
