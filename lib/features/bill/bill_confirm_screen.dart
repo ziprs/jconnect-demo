@@ -6,6 +6,8 @@ import 'package:provider/provider.dart';
 import '../../domain/datetime_fmt.dart';
 import '../../domain/money.dart';
 import '../../domain/models.dart';
+import '../../domain/transfer_rules.dart';
+import '../../widgets/jc_popup.dart';
 import '../../motion/odometer.dart';
 import '../../motion/pressable.dart';
 import '../../state/bill_flow.dart';
@@ -167,7 +169,17 @@ class _BillConfirmScreenState extends State<BillConfirmScreen> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 22, 16, 32),
             child: Center(
-              child: JcButton(label: 'Konfirmasi', width: 220, onTap: () => context.push('/bill/mpin')),
+              child: JcButton(
+                label: 'Konfirmasi',
+                width: 220,
+                onTap: () {
+                  if (d.total > source.balance) {
+                    showJcPopup(context, message: TransferRules.msgBalance);
+                    return;
+                  }
+                  context.push('/bill/mpin');
+                },
+              ),
             ),
           ),
         ],

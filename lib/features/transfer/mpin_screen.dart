@@ -14,6 +14,7 @@ import '../../theme/app_palette.dart';
 import '../../theme/text.dart';
 import '../../widgets/coming_soon_sheet.dart';
 import '../../widgets/jc_app_bar.dart';
+import '../../widgets/jc_popup.dart';
 
 /// MPIN 6 digit — demo: angka apa pun diterima.
 class MpinScreen extends StatefulWidget {
@@ -56,7 +57,17 @@ class _MpinScreenState extends State<MpinScreen> with SingleTickerProviderStateM
     await _unlock.forward();
     await Future.delayed(const Duration(milliseconds: 750));
     if (!mounted) return;
-    final txn = widget.commit?.call(context) ?? context.read<DemoStore>().commitTransfer(context.read<TransferFlow>().toDraft());
+    final Txn txn;
+    try {
+      txn = widget.commit?.call(context) ?? context.read<DemoStore>().commitTransfer(context.read<TransferFlow>().toDraft());
+    } catch (e) {
+      // mis. saldo tidak cukup atau draf hilang (setelah reset) — jangan crash di depan pengunjung
+      if (!mounted) return;
+      await showJcPopup(context, message: e is StateError ? e.message : 'Transaksi tidak dapat diproses');
+      if (mounted) context.go('/home');
+      return;
+    }
+    if (!mounted) return;
     context.go('/transfer/receipt/${txn.id}');
   }
 

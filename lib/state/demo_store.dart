@@ -139,6 +139,8 @@ class DemoStore extends ChangeNotifier {
     if (existing != null) return existing;
     final i = _accounts.indexWhere((a) => a.id == d.fromAccountId);
     final acc = _accounts[i];
+    // pengaman terakhir: saldo demo tidak boleh minus
+    if (acc.balance < d.total) throw StateError(TransferRules.msgBalance);
     _accounts[i] = acc.copyWith(balance: acc.balance - d.total);
     final now = DateTime.now();
     final txn = Txn(

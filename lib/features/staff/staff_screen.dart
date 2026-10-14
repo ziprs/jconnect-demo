@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../motion/pressable.dart';
 import '../../state/demo_reset.dart';
+import '../../state/bill_flow.dart';
 import '../../state/demo_store.dart';
 import '../../theme/app_palette.dart';
 import '../../theme/text.dart';
@@ -159,7 +160,7 @@ class _Panel extends StatelessWidget {
               primaryLabel: 'Ya, Reset',
               secondaryLabel: 'Batal',
             );
-            if (ok == true && context.mounted) resetDemo(context.read<DemoStore>(), GoRouter.of(context));
+            if (ok == true && context.mounted) resetDemo(context.read<DemoStore>(), GoRouter.of(context), bill: context.read<BillFlow>());
           },
           child: Container(
             height: 64,

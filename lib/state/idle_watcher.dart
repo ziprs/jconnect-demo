@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../motion/pressable.dart';
 import '../theme/app_palette.dart';
 import '../theme/text.dart';
+import 'bill_flow.dart';
 import 'demo_reset.dart';
 import 'demo_store.dart';
 
@@ -73,7 +74,7 @@ class _IdleWatcherState extends State<IdleWatcher> {
       if (next <= 0) {
         t.cancel();
         setState(() => _left = null);
-        resetDemo(_store, widget.router);
+        resetDemo(_store, widget.router, bill: context.read<BillFlow>());
         _schedule();
       } else {
         setState(() => _left = next);

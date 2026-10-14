@@ -14,6 +14,7 @@ import '../../theme/text.dart';
 import '../../widgets/app_image.dart';
 import '../../widgets/brand_background.dart';
 import '../../widgets/coming_soon_sheet.dart';
+import '../../state/bill_flow.dart';
 import '../../state/demo_store.dart';
 import '../home/savings_carousel.dart';
 
@@ -63,6 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
     // Setiap login = sesi baru: saldo kembali Rp 1 miliar, riwayat & favorit dikosongkan.
     SavingsCarousel.lastShown.clear();
     context.read<DemoStore>().reset();
+    context.read<BillFlow>().reset();
     context.go('/home');
   }
 

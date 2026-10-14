@@ -13,6 +13,13 @@ class BillFlow extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Pengunjung baru: rekening sumber kembali ke yang pertama, draf dibuang.
+  void reset() {
+    fromAccountId = DemoSeed.accounts.first.id;
+    draft = null;
+    notifyListeners();
+  }
+
   void setDraft(BillDraft d) {
     draft = d;
     notifyListeners();
