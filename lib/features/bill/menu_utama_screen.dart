@@ -29,7 +29,7 @@ class _Cat {
 const _cats = <_Cat>[
   _Cat('Pemindahan Dana', 0, [
     _Item('Transfer', asset: 'assets/images/menu_transfer.png', route: '/transfer'),
-    _Item('Cardless', icon: Icons.smartphone_rounded),
+    _Item('Cardless', icon: Icons.smartphone_rounded, route: '/cardless'),
   ]),
   _Cat('Pembelian', 1, [
     _Item('Pulsa', asset: 'assets/images/menu_pulsa.png', route: '/bill/pulsa'),
@@ -56,7 +56,7 @@ const _cats = <_Cat>[
     _Item('PGN', icon: Icons.local_fire_department_rounded),
   ]),
   _Cat('Syariah', 6, [_Item('Ziswaf', icon: Icons.mosque_rounded)]),
-  _Cat('Gaya Hidup', 2, [_Item('Gaya Hidup', asset: 'assets/images/menu_gaya_hidup.png')]),
+  _Cat('Gaya Hidup', 2, [_Item('Gaya Hidup', asset: 'assets/images/menu_gaya_hidup.png', route: '/lifestyle')]),
 ];
 
 /// "Menu Utama" (tombol Lainnya): semua menu per kategori + pencarian.

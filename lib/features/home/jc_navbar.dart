@@ -67,7 +67,7 @@ class JcNavbar extends StatelessWidget {
             bottom: barH + bottom - 50,
             child: Pressable(
               scale: .9,
-              onTap: () => soon('QRIS'),
+              onTap: () => context.push('/qris'),
               child: Container(
                 width: 81,
                 height: 81,

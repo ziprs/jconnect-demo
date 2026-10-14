@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../data/demo_seed.dart';
 import '../../domain/datetime_fmt.dart';
@@ -253,6 +254,18 @@ class _Paper extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: AppText.label.copyWith(color: p.text, fontWeight: FontWeight.w600),
                 ),
+                if (txn.qrData != null) ...[
+                  const SizedBox(height: 12),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: p.surface,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: p.border),
+                    ),
+                    child: QrImageView(data: txn.qrData!, size: 150, padding: EdgeInsets.zero),
+                  ).animate(delay: 1200.ms).fadeIn().scaleXY(begin: .8, end: 1, curve: Curves.easeOutBack),
+                ],
                 divider,
                 Align(
                   alignment: Alignment.centerLeft,

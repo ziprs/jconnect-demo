@@ -14,6 +14,10 @@ class BrandColors {
     Operator.smartfren => const Color(0xFFE91E63),
   };
 
+  /// Latar "kamera" simulasi di layar Pindai QR.
+  static const cameraBg = Color(0xFF111418);
+  static const cameraGlow = [Color(0x2238A3A5), Color(0x1F8E7DBE), Color(0x18D3AD25)];
+
   static Color ewallet(EWallet w) => switch (w) {
     EWallet.ovo => const Color(0xFF4C2A86),
     EWallet.gopay => const Color(0xFF00AED6),

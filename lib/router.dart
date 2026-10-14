@@ -8,7 +8,11 @@ import 'features/bill/menu_utama_screen.dart';
 import 'features/bill/pdam_bpjs_screens.dart';
 import 'features/bill/pln_screens.dart';
 import 'features/bill/pulsa_screen.dart';
+import 'domain/lifestyle.dart';
+import 'features/cardless/cardless_screens.dart';
 import 'features/history/history_screen.dart';
+import 'features/lifestyle/lifestyle_screens.dart';
+import 'features/qris/qris_screens.dart';
 import 'features/home/home_screen.dart';
 import 'features/login/login_screen.dart';
 import 'features/splash/splash_screen.dart';
@@ -48,6 +52,24 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
       pageBuilder: (_, s) => fadePage(s, ReceiptScreen(txnId: s.pathParameters['id']!), ms: 500),
     ),
     GoRoute(path: '/menu', pageBuilder: (_, s) => slidePage(s, const MenuUtamaScreen())),
+    GoRoute(path: '/qris', pageBuilder: (_, s) => fadePage(s, const QrisScanScreen(), ms: 400)),
+    GoRoute(
+      path: '/qris/pay/:i',
+      pageBuilder: (_, s) => slidePage(s, QrisPayScreen(merchant: pickMerchant(int.tryParse(s.pathParameters['i'] ?? '0') ?? 0))),
+    ),
+    GoRoute(path: '/qris/cpm', pageBuilder: (_, s) => slidePage(s, const QrisCpmScreen())),
+    GoRoute(path: '/cardless', pageBuilder: (_, s) => slidePage(s, const CardlessScreen())),
+    GoRoute(path: '/cardless/tarik', pageBuilder: (_, s) => slidePage(s, const TarikTunaiScreen())),
+    GoRoute(path: '/lifestyle', pageBuilder: (_, s) => slidePage(s, const LifestyleScreen())),
+    GoRoute(path: '/lifestyle/wisata', pageBuilder: (_, s) => slidePage(s, const WisataScreen())),
+    GoRoute(
+      path: '/lifestyle/wisata/form',
+      pageBuilder: (_, s) => slidePage(s, WisataFormScreen(order: s.extra! as WisataOrder)),
+    ),
+    GoRoute(
+      path: '/lifestyle/wisata/:id',
+      pageBuilder: (_, s) => slidePage(s, WisataDetailScreen(destination: destinationById(s.pathParameters['id']!))),
+    ),
     GoRoute(path: '/bill/pulsa', pageBuilder: (_, s) => slidePage(s, const PulsaScreen())),
     GoRoute(path: '/bill/paket', pageBuilder: (_, s) => slidePage(s, const PulsaScreen(paket: true))),
     GoRoute(path: '/bill/ewallet', pageBuilder: (_, s) => slidePage(s, const EwalletMenuScreen())),

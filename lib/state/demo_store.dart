@@ -150,7 +150,7 @@ class DemoStore extends ChangeNotifier {
       toNumber: d.customerNo,
       fromAccountId: d.fromAccountId,
       amount: d.nominal,
-      fee: d.admin,
+      fee: d.admin + d.extra,
       purpose: null,
       note: '',
       time: now,
@@ -162,6 +162,7 @@ class DemoStore extends ChangeNotifier {
       historyLine: d.historyLine,
       billRows: d.receiptRows,
       footer: d.footer,
+      qrData: d.qrData,
     );
     _txns.insert(0, txn);
     _byDraft[d.draftId] = txn;

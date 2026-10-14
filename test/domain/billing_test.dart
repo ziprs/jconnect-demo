@@ -111,4 +111,21 @@ void main() {
       expect(ewalletAccountName(EWallet.gopay, '081234567890'), ewalletAccountName(EWallet.gopay, '081234567890'));
     });
   });
+
+  group('QRIS & tarik tunai', () {
+    test('merchant deterministik dan payload CPM bertanda demo', () {
+      expect(pickMerchant(3), pickMerchant(3));
+      expect(cpmPayload('0123567891', 1), contains('DEMO'));
+    });
+    test('validasi tarik tunai: minimal, maksimal, kelipatan', () {
+      expect(validateTarik(20000), msgTarikMin);
+      expect(validateTarik(5000000), msgTarikMax);
+      expect(validateTarik(120000), msgTarikMultiple);
+      expect(validateTarik(150000), isNull);
+    });
+    test('kode tarik tunai 6 digit deterministik', () {
+      expect(cardlessCode('a'), matches(RegExp(r'^\d{6}$')));
+      expect(cardlessCode('a'), cardlessCode('a'));
+    });
+  });
 }

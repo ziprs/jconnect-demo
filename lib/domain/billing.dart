@@ -335,3 +335,81 @@ String? validateEwalletAmount(int v) {
 }
 
 String ewalletAccountName(EWallet w, String phone) => _fictionalName('${w.name}$phone');
+
+// ───────────────────────── QRIS ─────────────────────────
+
+class QrisMerchant {
+  const QrisMerchant({
+    required this.name,
+    required this.city,
+    required this.pan,
+    required this.postal,
+    required this.acquirer,
+    required this.terminal,
+  });
+  final String name, city, pan, postal, acquirer, terminal;
+}
+
+/// Merchant fiktif sekitar Batu/Malang (+ contoh Figma "Apotik Farma").
+const qrisMerchants = <QrisMerchant>[
+  QrisMerchant(
+    name: 'Kedai Kopi Lereng Arjuno',
+    city: 'Kota Batu',
+    pan: '936001141234567890',
+    postal: '65311',
+    acquirer: 'Bank Jatim',
+    terminal: 'A01',
+  ),
+  QrisMerchant(
+    name: 'Toko Oleh-Oleh Apel Manis',
+    city: 'Kota Batu',
+    pan: '936001142345678901',
+    postal: '65314',
+    acquirer: 'Bank Jatim',
+    terminal: 'K02',
+  ),
+  QrisMerchant(
+    name: 'Sate Kelinci Bu Tin',
+    city: 'Kota Batu',
+    pan: '936000142233445566',
+    postal: '65313',
+    acquirer: 'Bank BRI',
+    terminal: 'T07',
+  ),
+  QrisMerchant(name: 'Apotik Farma', city: 'Malang', pan: '936000149929292929', postal: '65111', acquirer: 'Bank BCA', terminal: 'A01'),
+  QrisMerchant(
+    name: 'Bakso Arema Cak Man',
+    city: 'Malang',
+    pan: '936001143344556677',
+    postal: '65141',
+    acquirer: 'Bank Jatim',
+    terminal: 'B03',
+  ),
+];
+
+QrisMerchant pickMerchant(int seed) => qrisMerchants[seed.abs() % qrisMerchants.length];
+
+const msgQrisMin = 'Minimal Rp 1';
+
+/// Payload QR "Bayar" (CPM) fiktif — hanya untuk tampilan demo, tidak bisa dipakai bertransaksi.
+String cpmPayload(String accountNumber, int seq) =>
+    'JCONNECT-DEMO|CPM|${accountNumber.substring(accountNumber.length - 4)}|$seq|TIDAK-BERLAKU';
+
+// ───────────────────────── Tarik Tunai (Cardless) ─────────────────────────
+
+const tarikNominals = [50000, 100000, 150000, 200000, 500000, 1000000];
+const tarikMin = 50000;
+const tarikMax = 3000000;
+const msgTarikMultiple = 'Nominal harus kelipatan Rp 50.000';
+const msgTarikMin = 'Minimal Rp 50.000';
+const msgTarikMax = 'Maksimal Rp 3.000.000 per transaksi';
+
+String? validateTarik(int v) {
+  if (v < tarikMin) return msgTarikMin;
+  if (v > tarikMax) return msgTarikMax;
+  if (v % 50000 != 0) return msgTarikMultiple;
+  return null;
+}
+
+/// Kode transaksi 6 digit fiktif.
+String cardlessCode(String seed) => (100000 + _hash('cl$seed') % 900000).toString();

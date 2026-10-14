@@ -226,6 +226,7 @@ class _TxnCardState extends State<_TxnCard> {
                   TxnCategory.transfer => Icons.swap_horiz_rounded,
                   TxnCategory.pembelian => Icons.shopping_bag_outlined,
                   TxnCategory.pembayaran => Icons.receipt_long_outlined,
+                  TxnCategory.tunai => Icons.local_atm_rounded,
                 },
                 color: p.success,
                 size: 22,
@@ -240,6 +241,7 @@ class _TxnCardState extends State<_TxnCard> {
                     TxnCategory.transfer => 'Transfer',
                     TxnCategory.pembelian => 'Pembelian',
                     TxnCategory.pembayaran => 'Pembayaran',
+                    TxnCategory.tunai => 'Tarik Tunai',
                   }, style: AppText.labelBold.copyWith(color: p.text, fontSize: 13)),
                   Text(
                     t.category == TxnCategory.transfer ? t.toName : (t.historyLine ?? t.toName),

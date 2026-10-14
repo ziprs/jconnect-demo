@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   void _onMenu(MenuItemData m, Rect rect) {
     if (m.label == 'Transfer') return _openTransfer(rect);
-    const routes = {'Pulsa': '/bill/pulsa', 'Paket Data': '/bill/paket', 'Lainnya': '/menu'};
+    const routes = {'Pulsa': '/bill/pulsa', 'Paket Data': '/bill/paket', 'Gaya Hidup': '/lifestyle', 'Lainnya': '/menu'};
     final r = routes[m.label];
     if (r != null) {
       context.push(r);

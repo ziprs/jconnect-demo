@@ -151,7 +151,7 @@ class _BillConfirmScreenState extends State<BillConfirmScreen> {
                     ),
                   ).animate().fadeIn(delay: 300.ms),
                 ],
-                row('Biaya Admin', formatRupiah(d.admin)),
+                if (d.admin > 0) row('Biaya Admin', formatRupiah(d.admin)),
                 Divider(color: p.divider),
                 Row(
                   children: [

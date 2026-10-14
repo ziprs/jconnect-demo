@@ -1,7 +1,7 @@
 enum TransferKind { onUs, offUs }
 
 /// Kategori transaksi (tab di Transaksi Terakhir).
-enum TxnCategory { transfer, pembelian, pembayaran }
+enum TxnCategory { transfer, pembelian, pembayaran, tunai }
 
 enum TransferMethod { biFast, online, skn, rtgs }
 
@@ -125,6 +125,7 @@ class Txn {
     this.historyLine,
     this.billRows = const [],
     this.footer = const [],
+    this.qrData,
   });
 
   final String id;
@@ -152,6 +153,9 @@ class Txn {
   final List<(String, String)> billRows; // baris detail resi biller
   final List<String> footer;
 
+  /// Isi kode QR yang ditampilkan di resi (e-tiket / kode tarik tunai). null = tanpa QR.
+  final String? qrData;
+
   int get total => amount + fee;
 }
 
@@ -175,6 +179,8 @@ class BillDraft {
     required this.footer,
     this.rincian = const [],
     this.totalLabel = 'Total Bayar',
+    this.extra = 0,
+    this.qrData,
   });
 
   final String draftId;
@@ -197,5 +203,9 @@ class BillDraft {
   final List<List<(String, String)>> rincian;
   final String totalLabel;
 
-  int get total => nominal + admin;
+  /// Tambahan di luar nominal & admin (mis. Tips QRIS) — ikut ke total.
+  final int extra;
+  final String? qrData;
+
+  int get total => nominal + admin + extra;
 }
