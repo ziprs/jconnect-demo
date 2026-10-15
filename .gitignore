@@ -2,3 +2,24 @@ figma/frames/
 figma/sheets/
 figma/*.json
 .DS_Store
+.superpowers/
+build/
+test_tools/shots/
+# Flutter/Dart standar
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+*.iml
+.idea/
+**/ios/Flutter/.last_build_id
+**/ios/Pods/
+**/ios/.symlinks/
+**/android/.gradle/
+**/android/local.properties
+**/android/app/.cxx/
+**/GeneratedPluginRegistrant.*
+figma/cache/
+figma/raw/
+out/*.apk
+out/*.mp4
