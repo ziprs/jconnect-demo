@@ -234,7 +234,7 @@ PkbBill pkbBill(String a, String b, String c, {required DateTime now}) {
   final (merk, type) = isMotor ? _motor[(h >> 2) % _motor.length] : _mobil[(h >> 2) % _mobil.length];
   final masa = DateTime(now.year, (h >> 5) % 12 + 1, (h >> 9) % 28 + 1);
   final late = masa.isBefore(now);
-  final pokok = isMotor ? 120000 + (h >> 3) % 331 * 1000 : 1200000 + (h >> 3) % 331 * 10000;
+  final pokok = isMotor ? 120000 + (h >> 3) % 331 * 1000 : 1500000 + (h >> 3) % 201 * 10000;
   final m = monthsLate(masa, now);
   return PkbBill(
     nopol: nopol,

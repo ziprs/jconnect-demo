@@ -77,44 +77,47 @@ class MenuIcon extends StatelessWidget {
     if (def.asset != null) return AppImage(def.asset!, width: size, height: size);
     final p = context.pal;
     final color = p.accents[accentOf(def.id)];
-    final r = BorderRadius.circular(size * .32);
-    return Container(
-      width: size,
-      height: size,
-      margin: EdgeInsets.all(size * .04),
-      decoration: BoxDecoration(
-        borderRadius: r,
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [Color.lerp(color, Colors.white, .22)!, color, Color.lerp(color, Colors.black, .12)!],
-          stops: const [0, .55, 1],
+    // aset 3D punya ruang tepi ±8% — samakan agar ikon & label sejajar
+    final box = size * .84;
+    return Padding(
+      padding: EdgeInsets.all(size * .08),
+      child: Container(
+        width: box,
+        height: box,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(box * .32),
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color.lerp(color, Colors.white, .22)!, color, Color.lerp(color, Colors.black, .12)!],
+            stops: const [0, .55, 1],
+          ),
+          boxShadow: [BoxShadow(color: color.withValues(alpha: .35), blurRadius: box * .16, offset: Offset(0, box * .07))],
         ),
-        boxShadow: [BoxShadow(color: color.withValues(alpha: .35), blurRadius: size * .16, offset: Offset(0, size * .07))],
-      ),
-      child: Stack(
-        children: [
-          // kilau atas
-          Positioned(
-            left: size * .1,
-            right: size * .1,
-            top: size * .05,
-            height: size * .38,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(size * .3),
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Colors.white.withValues(alpha: .32), Colors.white.withValues(alpha: 0)],
+        child: Stack(
+          children: [
+            // kilau atas
+            Positioned(
+              left: box * .1,
+              right: box * .1,
+              top: box * .05,
+              height: box * .38,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(box * .3),
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Colors.white.withValues(alpha: .32), Colors.white.withValues(alpha: 0)],
+                  ),
                 ),
               ),
             ),
-          ),
-          Center(
-            child: Icon(def.icon, color: Colors.white, size: size * .48),
-          ),
-        ],
+            Center(
+              child: Icon(def.icon, color: Colors.white, size: box * .52),
+            ),
+          ],
+        ),
       ),
     );
   }

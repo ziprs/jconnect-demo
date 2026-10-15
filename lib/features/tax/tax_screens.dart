@@ -823,9 +823,22 @@ class _EsamsatFormScreenState extends State<EsamsatFormScreen> {
               child: Pressable(
                 key: const ValueKey('esamsat-contoh'),
                 onTap: _fillExample,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 6),
-                  child: Text('Isi data contoh', style: AppText.labelBold.copyWith(color: p.primary)),
+                child: Container(
+                  margin: const EdgeInsets.only(top: 8),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  decoration: BoxDecoration(
+                    color: p.primarySoft,
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: p.primary.withValues(alpha: .4)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.auto_fix_high_rounded, size: 16, color: p.primary),
+                      const SizedBox(width: 6),
+                      Text('Isi data contoh', style: AppText.labelBold.copyWith(color: p.primary)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -851,7 +864,7 @@ class _EsamsatFormScreenState extends State<EsamsatFormScreen> {
                       children: [
                         Text(label, style: AppText.caption.copyWith(color: p.textBody, fontSize: 11)),
                         const SizedBox(height: 4),
-                        _field(key, c, label == 'Nopol B' ? '381' : (label == 'Nopol A' ? 'L' : 'H'), type: type, fmt: fmt, caps: true),
+                        _field(key, c, label == 'Nopol B' ? 'Angka' : 'Huruf', type: type, fmt: fmt, caps: true),
                       ],
                     ),
                   ),
