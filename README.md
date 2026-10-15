@@ -15,6 +15,9 @@ Semua nama, nomor rekening, dan saldo **fiktif**. Aplikasi ini tidak terhubung k
 - **QRIS:** tombol tengah navbar → Pindai QR (kamera disimulasikan; QR terdeteksi otomatis / sentuh bingkai) → nominal + tips → resi. "Bayar" menampilkan QR Bayar dengan hitung mundur (kode demo, tidak berlaku).
 - **Tarik Tunai tanpa kartu:** Lainnya → Cardless → Tarik Tunai → resi berisi Kode Transaksi & Batas Waktu (+ QR).
 - **Gaya Hidup → Tiket Wisata:** destinasi sekitar Batu (harga ILUSTRASI) → tanggal & jenis tiket → jumlah pengunjung → Form Pemesanan → resi e-tiket ber-QR. Pesawat/Hotel/Kereta/Kapal/Event segera.
+- **Pajak** (grid Beranda / Menu Utama): **PBB** — Daftar Wilayah (38 kab/kota Jatim) → NOP 18 digit → pilih periode (tahun berjalan + tunggakan, denda 1%/bulan maks 24) → konfirmasi → resi + Kode Pengesahan; **PKB** — Daftar PKB → e-Samsat Jatim → Input Nomor Polisi (nopol Jatim L/M/N/P/S/W/AE/AG, tombol *Isi data contoh*) → konfirmasi (Identitas Kendaraan + Rincian Pembayaran) → resi. PDL, Uji Kir, Retribusi, MPN, SIGNAL: segera. Tagihan fiktif & tetap sama untuk nomor yang sama.
+- **Menu Utama** (Lainnya di grid Beranda): grid per kategori seperti app produksi, cari menu, tombol ≡ (grid ↔ daftar), **Ubah** → pilih s/d 8 menu Beranda (kembali ke susunan awal tiap login/reset).
+- **Lainnya** (navbar kanan bawah): popup e-Statement, Info Kurs & Suku Bunga, Lokasi, Hubungi Prita (segera) dan **Pengaturan** — Profil & Info Rekening (data fiktif), sakelar Bahasa IND/ENG (teks tetap Indonesia), Notifikasi, Pintasan, **Keluar** → Login.
 - Transaksi Terakhir per kategori (Pembelian/Pembayaran/Transfer), Tambahkan ke Favorit.
 - Menu lain menampilkan sheet "Fitur sedang dikembangkan".
 
@@ -26,6 +29,8 @@ Semua nama, nomor rekening, dan saldo **fiktif**. Aplikasi ini tidak terhubung k
 | PDAM | wilayah apa pun + 12345678 |
 | BPJS | 8888801234567890 (16 digit, awalan 88888); akhiran 0000 = "Tagihan sudah dibayar" |
 | Transfer | 1234567888 (Bank Jatim), 2121223434 (BCA) |
+| PBB | Kota Batu + 357901000200200021 (1 periode); NOP lain bisa punya tunggakan beberapa tahun |
+| PKB | tombol *Isi data contoh* (L 381 H); nopol luar Jatim (mis. B) ditolak |
 
 ## Data demo
 | Rekening | Nomor | Saldo awal |
