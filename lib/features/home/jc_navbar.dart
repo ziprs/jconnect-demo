@@ -7,6 +7,7 @@ import '../../theme/app_palette.dart';
 import '../../theme/text.dart';
 import '../../widgets/app_image.dart';
 import '../../widgets/coming_soon_sheet.dart';
+import 'lainnya_popup.dart';
 
 /// Navbar bawah hijau dengan tombol QRIS bulat menonjol di tengah.
 class JcNavbar extends StatelessWidget {
@@ -25,7 +26,7 @@ class JcNavbar extends StatelessWidget {
     void soon(String n) => showComingSoon(context, n, onTryTransfer: onTryTransfer);
     Widget item(String label, String asset, {bool active = false}) => Expanded(
       child: Pressable(
-        onTap: active ? onHome : (label == 'Lainnya' ? () => context.push('/menu') : () => soon(label)),
+        onTap: active ? onHome : (label == 'Lainnya' ? () => showLainnyaPopup(context) : () => soon(label)),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [

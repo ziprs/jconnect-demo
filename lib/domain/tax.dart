@@ -212,8 +212,19 @@ class PkbBill {
   int get nominal => pkbPokok + pkbDenda + pkbBunga + progresif + jrPokok + jrDenda + parkir + pnbp;
 }
 
-const _motor = <(String, String)>[('Honda', 'Vario 125'), ('Honda', 'Beat'), ('Yamaha', 'NMAX 155'), ('Yamaha', 'Aerox 155'), ('Suzuki', 'Nex II')];
-const _mobil = <(String, String)>[('Toyota', 'Avanza 1.3 G'), ('Daihatsu', 'Xenia 1.3 R'), ('Honda', 'Brio Satya E'), ('Suzuki', 'Ertiga GL')];
+const _motor = <(String, String)>[
+  ('Honda', 'Vario 125'),
+  ('Honda', 'Beat'),
+  ('Yamaha', 'NMAX 155'),
+  ('Yamaha', 'Aerox 155'),
+  ('Suzuki', 'Nex II'),
+];
+const _mobil = <(String, String)>[
+  ('Toyota', 'Avanza 1.3 G'),
+  ('Daihatsu', 'Xenia 1.3 R'),
+  ('Honda', 'Brio Satya E'),
+  ('Suzuki', 'Ertiga GL'),
+];
 const _warna = <String>['Hitam', 'Putih', 'Merah', 'Biru', 'Abu-abu', 'Silver'];
 
 PkbBill pkbBill(String a, String b, String c, {required DateTime now}) {

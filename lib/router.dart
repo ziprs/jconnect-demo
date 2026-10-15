@@ -18,6 +18,8 @@ import 'features/login/login_screen.dart';
 import 'features/splash/splash_screen.dart';
 import 'features/staff/staff_screen.dart';
 import 'features/receipt/receipt_screen.dart';
+import 'features/settings/settings_screen.dart';
+import 'features/tax/tax_screens.dart';
 import 'features/transfer/amount_screen.dart';
 import 'features/transfer/confirm_screen.dart';
 import 'features/transfer/mpin_screen.dart';
@@ -52,6 +54,28 @@ GoRouter buildRouter({String initialLocation = '/'}) => GoRouter(
       pageBuilder: (_, s) => fadePage(s, ReceiptScreen(txnId: s.pathParameters['id']!), ms: 500),
     ),
     GoRoute(path: '/menu', pageBuilder: (_, s) => slidePage(s, const MenuUtamaScreen())),
+    GoRoute(path: '/settings', pageBuilder: (_, s) => slidePage(s, const SettingsScreen())),
+    GoRoute(path: '/settings/profil', pageBuilder: (_, s) => slidePage(s, const ProfileScreen())),
+    GoRoute(path: '/settings/rekening', pageBuilder: (_, s) => slidePage(s, const AccountInfoScreen())),
+    GoRoute(path: '/pajak', pageBuilder: (_, s) => slidePage(s, const PajakMenuScreen())),
+    GoRoute(path: '/pajak/pbb', pageBuilder: (_, s) => slidePage(s, const PbbRegionScreen())),
+    GoRoute(
+      path: '/pajak/pbb/form',
+      pageBuilder: (_, s) => slidePage(s, s.extra is PbbArgs ? PbbFormScreen(args: s.extra! as PbbArgs) : const PbbRegionScreen()),
+    ),
+    GoRoute(
+      path: '/pajak/pbb/periode',
+      pageBuilder: (_, s) => slidePage(
+        s,
+        s.extra is PbbArgs && (s.extra! as PbbArgs).nop != null ? PbbPeriodScreen(args: s.extra! as PbbArgs) : const PbbRegionScreen(),
+      ),
+    ),
+    GoRoute(path: '/pajak/pkb', pageBuilder: (_, s) => slidePage(s, const PkbMenuScreen())),
+    GoRoute(path: '/pajak/pkb/esamsat', pageBuilder: (_, s) => slidePage(s, const EsamsatMenuScreen())),
+    GoRoute(
+      path: '/pajak/pkb/esamsat/form',
+      pageBuilder: (_, s) => slidePage(s, EsamsatFormScreen(nopol: s.extra is String ? s.extra! as String : null)),
+    ),
     GoRoute(path: '/qris', pageBuilder: (_, s) => fadePage(s, const QrisScanScreen(), ms: 400)),
     GoRoute(
       path: '/qris/pay/:i',

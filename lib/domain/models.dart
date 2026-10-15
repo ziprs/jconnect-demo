@@ -160,6 +160,9 @@ class Txn {
 }
 
 /// Draf pembelian/pembayaran — dibuat layar biller, ditampilkan di Konfirmasi, di-commit di MPIN.
+/// Kunci baris khusus di [BillDraft.confirmRows]/[BillDraft.receiptRows]: nilai = judul bagian (mis. "Identitas Kendaraan").
+const sectionRowKey = '§';
+
 class BillDraft {
   const BillDraft({
     required this.draftId,

@@ -31,14 +31,13 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _onMenu(MenuItemData m, Rect rect) {
-    if (m.label == 'Transfer') return _openTransfer(rect);
-    const routes = {'Pulsa': '/bill/pulsa', 'Paket Data': '/bill/paket', 'Gaya Hidup': '/lifestyle', 'Lainnya': '/menu'};
-    final r = routes[m.label];
+    if (m.id == 'transfer') return _openTransfer(rect);
+    final r = m.def == null ? '/menu' : m.def!.route;
     if (r != null) {
       context.push(r);
       return;
     }
-    showComingSoon(context, m.label.replaceAll('\n', ' '), onTryTransfer: _openTransfer);
+    showComingSoon(context, m.def!.label, onTryTransfer: _openTransfer);
   }
 
   // Panel petugas: tekan lama logo ±3 dtk.

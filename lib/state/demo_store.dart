@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../data/demo_seed.dart';
+import '../domain/menu_ids.dart';
 import '../domain/models.dart';
 import '../domain/transfer_rules.dart';
 import '../theme/app_palette.dart';
@@ -51,6 +52,11 @@ class DemoStore extends ChangeNotifier {
   String? _lastTxnId;
   int _seq = 0;
 
+  late List<String> _homeMenuIds;
+  bool _languageEn = false;
+  bool _notifOn = true;
+  bool _shortcutOn = false;
+
   bool _soundOn = true;
   int _idleResetSeconds = 90;
   ThemeVariant _themeVariant = ThemeVariant.hijau;
@@ -65,6 +71,10 @@ class DemoStore extends ChangeNotifier {
       ..clear()
       ..addAll(DemoSeed.initiallyHiddenBalances);
     _lastTxnId = null;
+    _homeMenuIds = List.of(defaultHomeMenuIds);
+    _languageEn = false;
+    _notifOn = true;
+    _shortcutOn = false;
   }
 
   List<Account> get accounts => List.unmodifiable(_accounts);
@@ -73,6 +83,38 @@ class DemoStore extends ChangeNotifier {
   List<Txn> get txns => List.unmodifiable(_txns);
   bool isBalanceHidden(String accountId) => _hidden.contains(accountId);
   String? get lastTxnId => _lastTxnId;
+
+  /// Menu Beranda pilihan pengunjung (maks [maxHomeMenus]); kembali default tiap reset/login.
+  List<String> get homeMenuIds => List.unmodifiable(_homeMenuIds);
+
+  void setHomeMenus(List<String> ids) {
+    final unique = <String>[];
+    for (final id in ids) {
+      if (!unique.contains(id)) unique.add(id);
+    }
+    if (unique.length > maxHomeMenus) throw ArgumentError('Maksimal $maxHomeMenus menu');
+    _homeMenuIds = unique;
+    notifyListeners();
+  }
+
+  // Pengaturan (demo): bahasa hanya sakelar, teks tetap Indonesia.
+  bool get languageEn => _languageEn;
+  set languageEn(bool v) {
+    _languageEn = v;
+    notifyListeners();
+  }
+
+  bool get notifOn => _notifOn;
+  set notifOn(bool v) {
+    _notifOn = v;
+    notifyListeners();
+  }
+
+  bool get shortcutOn => _shortcutOn;
+  set shortcutOn(bool v) {
+    _shortcutOn = v;
+    notifyListeners();
+  }
 
   bool get soundOn => _soundOn;
   set soundOn(bool v) {
@@ -194,6 +236,12 @@ class DemoStore extends ChangeNotifier {
 
   void addBillFavorite(String billerKey, String customerNo) {
     _billFav.add('$billerKey|$customerNo');
+    notifyListeners();
+  }
+
+  void toggleBillFavorite(String billerKey, String customerNo) {
+    final k = '$billerKey|$customerNo';
+    if (!_billFav.remove(k)) _billFav.add(k);
     notifyListeners();
   }
 

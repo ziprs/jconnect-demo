@@ -144,19 +144,17 @@ void main() {
     expect(s.accountById('simpeda').balance, 1000000000 - b.total - bpjsAdmin);
   });
 
-  testWidgets('Menu Utama: dari Lainnya; PDAM aktif, Pajak segera, pencarian', (t) async {
+  testWidgets('Menu Utama: dari Lainnya; Multifinance segera, Pajak aktif, pencarian', (t) async {
     await pumpApp(t, initial: '/home');
     await settle(t, const Duration(seconds: 2));
     await _tap(t, find.text('Lainnya').first);
     expect(find.text('Menu Utama'), findsOneWidget);
-    await t.scrollUntilVisible(
-      find.byKey(const ValueKey('menu-Pajak')),
-      300,
-      scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)).first,
-    );
-    await _tap(t, find.byKey(const ValueKey('menu-Pajak')));
+    await _tap(t, find.byKey(const ValueKey('menu-Multifinance')));
     expect(find.text('Fitur sedang dikembangkan'), findsOneWidget);
     await _tap(t, find.text('Mengerti'));
+    await _tap(t, find.byKey(const ValueKey('menu-Pajak')));
+    expect(find.text('Pembayaran Terakhir'), findsOneWidget);
+    await _tap(t, find.byIcon(Icons.arrow_back_rounded).last);
     await t.scrollUntilVisible(
       find.byKey(const ValueKey('menu-search')),
       -300,

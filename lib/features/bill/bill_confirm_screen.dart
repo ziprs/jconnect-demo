@@ -126,7 +126,15 @@ class _BillConfirmScreenState extends State<BillConfirmScreen> {
                 row('Jenis Transaksi', d.jenis),
                 row('Waktu', formatWaktu(DateTime.now())),
                 Divider(color: p.divider),
-                for (final (k, v) in d.confirmRows) row(k, v),
+                for (final (k, v) in d.confirmRows)
+                  if (k == sectionRowKey) ...[
+                    Divider(color: p.divider),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4, bottom: 4),
+                      child: Text(v, style: AppText.bodyBold.copyWith(color: p.text)),
+                    ),
+                  ] else
+                    row(k, v),
                 for (final (mi, month) in d.rincian.indexed) ...[
                   if (mi == 0)
                     Padding(

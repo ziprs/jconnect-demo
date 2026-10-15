@@ -283,7 +283,15 @@ class _Paper extends StatelessWidget {
                 if (offUs) row('End to End ID', '20${txn.refNo}', trailing: copy('20${txn.refNo}')),
                 divider,
                 if (isBill) ...[
-                  for (final (k, v) in txn.billRows) row(k, v),
+                  for (final (k, v) in txn.billRows)
+                    if (k == sectionRowKey) ...[
+                      divider,
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(v, style: AppText.label.copyWith(color: p.text, fontSize: 13)),
+                      ),
+                    ] else
+                      row(k, v),
                 ] else ...[
                   row('Nama Penerima', txn.toName),
                   row('Bank Tujuan', txn.bankName),
