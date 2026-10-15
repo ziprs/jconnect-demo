@@ -116,4 +116,27 @@ void main() {
       }
     });
   });
+
+  group('review', () {
+    test('monthsLate: bulan belum penuh tidak dihitung', () {
+      expect(monthsLate(DateTime(2026, 8, 31), DateTime(2026, 9, 30)), 0);
+      expect(monthsLate(DateTime(2026, 8, 31), DateTime(2026, 10, 1)), 1);
+    });
+
+    test('maskMiddle menyamarkan NIK & HP', () {
+      expect(maskMiddle('3578019999990001', 4, 4), '3578********0001');
+      expect(maskMiddle('081200000000', 4, 4), '0812****0000');
+      expect(maskMiddle('123', 4, 4), '123');
+    });
+
+    test('tunggakan PBB bisa sampai 10 tahun (maks 11 periode), tak pernah lebih', () {
+      var maxSeen = 0;
+      for (var i = 0; i < 400; i++) {
+        final n = pbbBill('Kota Kediri', (357100000000000000 + i * 15485863).toString(), now: DateTime(2026, 10, 15)).periods.length;
+        expect(n, lessThanOrEqualTo(11));
+        if (n > maxSeen) maxSeen = n;
+      }
+      expect(maxSeen, greaterThan(6));
+    });
+  });
 }

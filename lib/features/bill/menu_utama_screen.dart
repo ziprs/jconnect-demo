@@ -11,6 +11,7 @@ import '../../theme/app_palette.dart';
 import '../../theme/text.dart';
 import '../../widgets/coming_soon_sheet.dart';
 import '../../widgets/jc_app_bar.dart';
+import '../../widgets/page_transitions.dart';
 import '../../widgets/toast.dart';
 import '../menu/menu_catalog.dart';
 
@@ -27,7 +28,14 @@ class _MenuUtamaScreenState extends State<MenuUtamaScreen> {
   bool _list = false;
   List<String>? _edit; // salinan kerja saat mode Ubah
 
-  void _open(MenuDef d) => d.route == null ? showComingSoon(context, d.label) : context.push(d.route!);
+  void _open(MenuDef d) {
+    if (d.route == null) {
+      showComingSoon(context, d.label);
+      return;
+    }
+    RevealOrigin.rect = null; // jangan tumbuh dari ikon Beranda lama
+    context.push(d.route!);
+  }
 
   void _toggleEdit() {
     final s = context.read<DemoStore>();

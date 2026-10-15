@@ -130,7 +130,7 @@ class SettingsScreen extends StatelessWidget {
                   secondaryLabel: 'Batal',
                 );
                 if (ok == true && context.mounted) {
-                  resetDemo(context.read<DemoStore>(), GoRouter.of(context), bill: context.read<BillFlow>());
+                  resetDemo(context.read<DemoStore>(), GoRouter.of(context), bill: context.read<BillFlow>(), to: '/login');
                 }
               },
             ),

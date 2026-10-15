@@ -143,56 +143,54 @@ class PajakMenuScreen extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           for (final (i, (key, line, no)) in recent.indexed)
-            StaggerIn(
-              index: i + 4,
-              child: Pressable(
-                key: ValueKey('pajak-recent-$no'),
-                scale: .98,
-                onTap: () {
-                  if (key == 'pbb') {
-                    context.push('/pajak/pbb/form', extra: PbbArgs(line.replaceFirst('PBB ', ''), no));
-                  } else {
-                    context.push('/pajak/pkb/esamsat/form', extra: no);
-                  }
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 52,
-                        height: 52,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(shape: BoxShape.circle, color: p.divider),
-                        child: Text(
-                          line.replaceFirst(RegExp(r'^(PBB|PKB) '), '').substring(0, 1),
-                          style: AppText.title.copyWith(color: p.primary),
+            for (final title in [line.replaceFirst(RegExp(r'^(PBB|PKB) '), '')])
+              StaggerIn(
+                index: i + 4,
+                child: Pressable(
+                  key: ValueKey('pajak-recent-$no'),
+                  scale: .98,
+                  onTap: () {
+                    if (key == 'pbb') {
+                      context.push('/pajak/pbb/form', extra: PbbArgs(title, no));
+                    } else {
+                      context.push('/pajak/pkb/esamsat/form', extra: no);
+                    }
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 10),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 52,
+                          height: 52,
+                          alignment: Alignment.center,
+                          decoration: BoxDecoration(shape: BoxShape.circle, color: p.divider),
+                          child: Text(title.isEmpty ? '?' : title[0], style: AppText.title.copyWith(color: p.primary)),
                         ),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(line.replaceFirst('PBB ', ''), style: AppText.bodyBold.copyWith(color: p.text)),
-                            Text(no, style: AppText.label.copyWith(color: p.text, letterSpacing: .5)),
-                          ],
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(title, style: AppText.bodyBold.copyWith(color: p.text)),
+                              Text(no, style: AppText.label.copyWith(color: p.text, letterSpacing: .5)),
+                            ],
+                          ),
                         ),
-                      ),
-                      Pressable(
-                        key: ValueKey('pajak-fav-$no'),
-                        onTap: () => store.toggleBillFavorite(key, no),
-                        child: Icon(
-                          store.isBillFavorite(key, no) ? Icons.star_rounded : Icons.star_border_rounded,
-                          color: p.gold,
-                          size: 30,
+                        Pressable(
+                          key: ValueKey('pajak-fav-$no'),
+                          onTap: () => store.toggleBillFavorite(key, no),
+                          child: Icon(
+                            store.isBillFavorite(key, no) ? Icons.star_rounded : Icons.star_border_rounded,
+                            color: p.gold,
+                            size: 30,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
         ],
       ),
     );
@@ -705,8 +703,8 @@ class _EsamsatFormScreenState extends State<EsamsatFormScreen> {
     _b.text = '381';
     _c.text = 'H';
     _mesin.text = 'JM31E1234567';
-    _nik.text = '3578010101900001';
-    _hp.text = '081234567890';
+    _nik.text = '3578019999990001'; // tanggal lahir 99/99/99 — mustahil, jelas fiktif
+    _hp.text = '081200000000';
     _email.text = 'prita.maharani@example.com';
   });
 
@@ -777,8 +775,8 @@ class _EsamsatFormScreenState extends State<EsamsatFormScreen> {
         ],
         receiptRows: [
           ('Bukti Bayar', '-'),
-          ('NIK', nik),
-          ('No Handphone', hp),
+          ('NIK', maskMiddle(nik, 4, 4)),
+          ('No Handphone', maskMiddle(hp, 4, 4)),
           ('Email', email),
           ('§', 'Identitas Kendaraan'),
           ...kendaraan,

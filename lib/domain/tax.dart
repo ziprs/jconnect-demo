@@ -13,6 +13,10 @@ int _hash(String s) {
 
 int _round100(num v) => (v / 100).round() * 100;
 
+/// Samarkan bagian tengah (mis. NIK/HP di resi): `3578********0001`.
+String maskMiddle(String s, int head, int tail) =>
+    s.length <= head + tail ? s : '${s.substring(0, head)}${'*' * (s.length - head - tail)}${s.substring(s.length - tail)}';
+
 /// Bulan penuh yang lewat sejak [due] (0 bila belum lewat), maks 24 (denda UU HKPD: 1%/bulan, maks 24 bulan).
 int monthsLate(DateTime due, DateTime now) {
   if (!now.isAfter(due)) return 0;
@@ -114,8 +118,8 @@ class PbbBill {
 
 PbbBill pbbBill(String region, String nop, {required DateTime now}) {
   final h = _hash(nop);
-  // separuh NOP hanya tahun berjalan, sisanya punya tunggakan 1–5 tahun
-  final count = h.isEven ? 1 : 2 + (h >> 3) % 5;
+  // separuh NOP hanya tahun berjalan, sisanya punya tunggakan 1–10 tahun
+  final count = h.isEven ? 1 : 2 + (h >> 3) % 10; // tahun berjalan + tunggakan s/d 10 tahun
   final base = ((h >> 4) % 400 + 30) * 1000;
   final periods = <PbbPeriod>[
     for (var k = 0; k < count; k++)
