@@ -127,11 +127,11 @@ void main() {
     expect(find.text('Tiket Wisata'), findsWidgets);
   });
 
-  testWidgets('ID PLN dibatasi 12 digit', (t) async {
+  testWidgets('demo: ID PLN bebas, tidak dipotong 12 digit', (t) async {
     await pumpApp(t, initial: '/bill/pln/tagihan');
     await settle(t);
     await t.enterText(find.byKey(const ValueKey('field-pln')), '1234567890123');
     await settle(t, const Duration(milliseconds: 400));
-    expect(find.text('12/12 Numerik'), findsOneWidget);
+    expect(find.text('1234567890123'), findsOneWidget);
   });
 }

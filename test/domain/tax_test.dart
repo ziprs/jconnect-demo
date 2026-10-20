@@ -11,15 +11,13 @@ void main() {
       expect(pbbRegions.toSet().length, 38);
     });
 
-    test('NOP wajib 18 digit angka', () {
+    test('demo: NOP bebas — cukup angka & tidak kosong', () {
       expect(validateNop(''), msgNopLength);
-      expect(validateNop('35781700010180112'), msgNopLength);
       expect(validateNop('3578170001018011AB'), msgNopLength);
+      expect(validateNop('35781700010180112'), isNull);
       expect(validateNop('357817000101801120'), isNull);
-    });
-
-    test('NOP berawalan 000 dianggap tidak ditemukan', () {
-      expect(validateNop('000817000101801120'), msgNopNotFound);
+      expect(validateNop('000817000101801120'), isNull);
+      expect(validateNop('12'), isNull);
     });
 
     test('tagihan deterministik: NOP sama → hasil sama', () {
@@ -75,25 +73,24 @@ void main() {
   });
 
   group('PKB e-Samsat', () {
-    test('kode wilayah nopol Jawa Timur', () {
-      for (final c in ['L', 'M', 'N', 'P', 'S', 'W', 'AE', 'AG']) {
+    test('demo: nopol bebas wilayah mana pun, cukup A & B terisi', () {
+      for (final c in ['L', 'N', 'AG', 'B', 'D']) {
         expect(validateNopol(c, '381', 'H'), isNull, reason: c);
       }
-      expect(validateNopol('B', '1234', 'ABC'), msgNopolNotJatim);
+      expect(validateNopol('B', '1234', 'ABC'), isNull);
+      expect(validateNopol('L', '381', ''), isNull);
       expect(validateNopol('', '381', 'H'), msgNopolFormat);
       expect(validateNopol('L', '', 'H'), msgNopolFormat);
-      expect(validateNopol('L', '12345', 'H'), msgNopolFormat);
-      expect(validateNopol('L', '381', 'ABCD'), msgNopolFormat);
-      expect(validateNopol('l', '381', 'h'), isNull, reason: 'huruf kecil diterima');
     });
 
-    test('NIK 16 digit, nomor mesin 6–20 alfanumerik, email sederhana', () {
+    test('demo: NIK, nomor mesin, email bebas — cukup tidak kosong', () {
       expect(validateNik('3522123456789123'), isNull);
-      expect(validateNik('35221234567891'), msgNikLength);
-      expect(validateEngine('ABC123456789'), isNull);
-      expect(validateEngine('AB1'), msgEngineLength);
-      expect(validateEmail('rama@example.com'), isNull);
-      expect(validateEmail('rama@'), msgEmail);
+      expect(validateNik('123'), isNull);
+      expect(validateNik(''), msgNikLength);
+      expect(validateEngine('AB1'), isNull);
+      expect(validateEngine(''), msgEngineLength);
+      expect(validateEmail('rama@'), isNull);
+      expect(validateEmail(''), msgEmail);
     });
 
     test('kendaraan deterministik & total = jumlah rincian', () {

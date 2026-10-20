@@ -431,18 +431,10 @@ class _BpjsFormScreenState extends State<BpjsFormScreen> {
               key: const ValueKey('field-va'),
               controller: _va,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(16)],
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(20)],
               onChanged: (_) => setState(() {}),
               style: AppText.body.copyWith(color: p.text, letterSpacing: 1),
               decoration: billInputDecoration(p, 'Masukkan No Virtual Account'),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 4),
-              child: Text(
-                '16 digit, diawali 88888',
-                textAlign: TextAlign.right,
-                style: AppText.caption.copyWith(color: p.textMuted),
-              ),
             ),
             const FieldLabel('Jumlah Bulan (Periode)'),
             SelectField(

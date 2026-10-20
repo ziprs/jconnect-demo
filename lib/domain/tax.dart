@@ -28,8 +28,7 @@ int monthsLate(DateTime due, DateTime now) {
 // ───────────────────────── PBB ─────────────────────────
 
 const pbbAdmin = 3500;
-const msgNopLength = 'NOP harus 18 digit angka';
-const msgNopNotFound = 'Nomor Objek Pajak Tidak Ditemukan, Cek Kembali NOP Anda';
+const msgNopLength = 'NOP wajib diisi (angka)';
 
 /// 38 kabupaten/kota di Jawa Timur.
 const pbbRegions = <String>[
@@ -93,11 +92,8 @@ const _kelurahan = <String>[
   'Sidomulyo',
 ];
 
-String? validateNop(String nop) {
-  if (!RegExp(r'^[0-9]{18}$').hasMatch(nop)) return msgNopLength;
-  if (nop.startsWith('000')) return msgNopNotFound;
-  return null;
-}
+/// Demo: NOP bebas (cukup angka, tidak kosong).
+String? validateNop(String nop) => RegExp(r'^[0-9]+$').hasMatch(nop) ? null : msgNopLength;
 
 class PbbPeriod {
   const PbbPeriod(this.year, this.pokok, this.denda);
@@ -153,29 +149,20 @@ String pbbKodePengesahan(String nop, int year) {
 // ───────────────────────── PKB (e-Samsat Jatim) ─────────────────────────
 
 const pkbAdmin = 1000;
-const msgNopolFormat = 'Format Nomor Polisi tidak sesuai';
-const msgNopolNotJatim = 'Nomor Polisi bukan kendaraan wilayah Jawa Timur';
-const msgNikLength = 'NIK harus 16 digit angka';
-const msgEngineLength = 'Nomor Mesin harus 6–20 huruf/angka';
-const msgEmail = 'Format email tidak sesuai';
+const msgNopolFormat = 'Nomor Polisi wajib diisi';
+const msgNikLength = 'NIK wajib diisi';
+const msgEngineLength = 'Nomor Mesin wajib diisi';
+const msgEmail = 'Email wajib diisi';
 
-/// Kode wilayah pelat nomor Jawa Timur.
-const jatimPlateCodes = {'L', 'M', 'N', 'P', 'S', 'W', 'AE', 'AG'};
+/// Demo: nomor polisi bebas (wilayah mana pun) — cukup kode wilayah & nomor terisi.
+String? validateNopol(String a, String b, String c) => a.trim().isEmpty || b.trim().isEmpty ? msgNopolFormat : null;
 
-String? validateNopol(String a, String b, String c) {
-  final A = a.trim().toUpperCase(), B = b.trim(), C = c.trim().toUpperCase();
-  if (!RegExp(r'^[A-Z]{1,2}$').hasMatch(A) || !RegExp(r'^[0-9]{1,4}$').hasMatch(B) || !RegExp(r'^[A-Z]{0,3}$').hasMatch(C)) {
-    return msgNopolFormat;
-  }
-  if (!jatimPlateCodes.contains(A)) return msgNopolNotJatim;
-  return null;
-}
+// Demo: isian bebas — cukup tidak kosong.
+String? validateNik(String nik) => nik.trim().isEmpty ? msgNikLength : null;
 
-String? validateNik(String nik) => RegExp(r'^[0-9]{16}$').hasMatch(nik) ? null : msgNikLength;
+String? validateEngine(String s) => s.trim().isEmpty ? msgEngineLength : null;
 
-String? validateEngine(String s) => RegExp(r'^[A-Za-z0-9]{6,20}$').hasMatch(s) ? null : msgEngineLength;
-
-String? validateEmail(String s) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(s) ? null : msgEmail;
+String? validateEmail(String s) => s.trim().isEmpty ? msgEmail : null;
 
 class PkbBill {
   const PkbBill({

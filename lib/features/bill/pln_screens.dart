@@ -88,7 +88,7 @@ class PlnMenuScreen extends StatelessWidget {
   }
 }
 
-/// Field ID Pelanggan/No Meter (11/12 numerik) + penghitung digit.
+/// Field ID Pelanggan/No Meter (demo: angka bebas).
 class _PlnIdField extends StatelessWidget {
   const _PlnIdField({required this.controller, required this.onChanged, required this.label});
   final TextEditingController controller;
@@ -106,18 +106,10 @@ class _PlnIdField extends StatelessWidget {
           key: const ValueKey('field-pln'),
           controller: controller,
           keyboardType: TextInputType.number,
-          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(12)],
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(20)],
           onChanged: (_) => onChanged(),
           style: AppText.body.copyWith(color: p.text, letterSpacing: 1),
           decoration: billInputDecoration(p, 'Masukkan ID Pelanggan'),
-        ),
-        Padding(
-          padding: const EdgeInsets.only(top: 4),
-          child: Text(
-            '${controller.text.length}/12 Numerik',
-            textAlign: TextAlign.right,
-            style: AppText.caption.copyWith(color: p.textMuted),
-          ),
         ),
       ],
     );
@@ -187,7 +179,7 @@ class _PlnTokenScreenState extends State<PlnTokenScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final ready = _id.text.length >= 11;
+    final ready = _id.text.isNotEmpty;
     return Scaffold(
       appBar: const JcAppBar(title: 'Prabayar'),
       bottomNavigationBar: ready && _nominal != null
@@ -298,7 +290,7 @@ class _PlnBillScreenState extends State<PlnBillScreen> {
                 style: JcButtonStyle.outline,
                 width: 180,
                 loading: _checking,
-                enabled: _id.text.length >= 9,
+                enabled: _id.text.isNotEmpty,
                 onTap: _next,
               ),
             ),

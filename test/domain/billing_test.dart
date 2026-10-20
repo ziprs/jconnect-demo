@@ -12,14 +12,19 @@ void main() {
       expect(detectOperator('083112345678'), Operator.axis);
       expect(detectOperator('089612345678'), Operator.tri);
       expect(detectOperator('088112345678'), Operator.smartfren);
-      expect(detectOperator('0700'), isNull);
-      expect(detectOperator('08'), isNull);
+      expect(detectOperator(''), isNull);
     });
-    test('validasi nomor HP 9–13 digit dan operator dikenal', () {
+    test('demo: nomor tak dikenal tetap dapat operator fiktif yang sama', () {
+      expect(detectOperator('0700'), isNotNull);
+      expect(detectOperator('08'), isNotNull);
+      expect(detectOperator('070012345678'), detectOperator('070012345678'));
+    });
+    test('demo: nomor HP bebas — cukup angka & tidak kosong', () {
       expect(validatePhone('087889172727'), isNull);
-      expect(validatePhone('0878'), msgPhoneLength);
-      expect(validatePhone('08788917272712'), msgPhoneLength);
-      expect(validatePhone('070012345678'), msgPhoneNotFound);
+      expect(validatePhone('0878'), isNull);
+      expect(validatePhone('08788917272712'), isNull);
+      expect(validatePhone('070012345678'), isNull);
+      expect(validatePhone(''), msgPhoneLength);
     });
   });
 
@@ -38,11 +43,10 @@ void main() {
 
   group('PLN', () {
     test('validasi ID pelanggan', () {
-      expect(validatePlnId('1234567890'), msgPlnShort);
-      expect(validatePlnId('12345678901'), isNull);
-      expect(validatePlnId('123456789012'), isNull);
-      expect(validatePlnId('1234567890123'), msgPlnNotFound);
-      expect(validatePlnId('00012345678'), msgPlnNotFound);
+      expect(validatePlnId(''), msgPlnShort);
+      for (final id in ['1', '1234567890', '12345678901', '1234567890123', '00012345678']) {
+        expect(validatePlnId(id), isNull, reason: id);
+      }
     });
     test('pelanggan & token deterministik, token 20 digit berkelompok', () {
       final c1 = plnCustomer('12345588612'), c2 = plnCustomer('12345588612');
@@ -72,8 +76,9 @@ void main() {
       expect(pdamRegions.length, 9);
     });
     test('validasi ID', () {
-      expect(validatePdamId('123'), msgPdamShort);
-      expect(validatePdamId('00012345'), msgPdamNotFound);
+      expect(validatePdamId(''), msgPdamShort);
+      expect(validatePdamId('123'), isNull);
+      expect(validatePdamId('00012345'), isNull);
       expect(validatePdamId('12345678'), isNull);
     });
     test('tagihan: total = jumlah tagihan per bulan', () {
@@ -89,9 +94,10 @@ void main() {
   group('BPJS', () {
     test('validasi VA', () {
       expect(validateBpjsVa('8888801234567890'), isNull);
-      expect(validateBpjsVa('1234'), msgBpjsInvalid);
-      expect(validateBpjsVa('1234567890123456'), msgBpjsInvalid);
-      expect(validateBpjsVa('8888801234560000'), msgBpjsPaid);
+      expect(validateBpjsVa(''), msgBpjsInvalid);
+      expect(validateBpjsVa('1234'), isNull);
+      expect(validateBpjsVa('1234567890123456'), isNull);
+      expect(validateBpjsVa('8888801234560000'), isNull);
     });
     test('total iuran = peserta × iuran × bulan', () {
       final b = bpjsBill('8888801234567890', 2);

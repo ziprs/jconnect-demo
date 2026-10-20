@@ -12,12 +12,8 @@ class TransferRules {
 
   static int feeFor(TransferKind kind, TransferMethod? method) => kind == TransferKind.onUs ? 0 : (method ?? TransferMethod.biFast).fee;
 
-  static String? validateAccountNumber(String n) {
-    final d = n.trim();
-    if (!RegExp(r'^[0-9]{10,16}$').hasMatch(d)) return msgNotFound;
-    if (d.startsWith('000')) return msgNotFound;
-    return null;
-  }
+  /// Demo: nomor apa pun diterima (cukup tidak kosong) — nama penerima selalu muncul.
+  static String? validateAccountNumber(String n) => n.trim().isEmpty ? msgNotFound : null;
 
   static String? validateAmount({required int amount, required int balance, required TransferKind kind, TransferMethod? method}) {
     if (amount < minAmount) return msgMin;

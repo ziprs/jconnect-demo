@@ -39,23 +39,22 @@ const _prefixes = <Operator, List<String>>{
   Operator.smartfren: ['0881', '0882', '0883', '0884', '0885', '0886', '0887', '0888', '0889'],
 };
 
+/// Operator dari prefiks 08xx; nomor lain (demo: nomor bebas) diberi operator fiktif yang selalu sama.
 Operator? detectOperator(String phone) {
-  if (phone.length < 4) return null;
-  final p = phone.substring(0, 4);
-  for (final e in _prefixes.entries) {
-    if (e.value.contains(p)) return e.key;
+  if (phone.isEmpty) return null;
+  if (phone.length >= 4) {
+    final p = phone.substring(0, 4);
+    for (final e in _prefixes.entries) {
+      if (e.value.contains(p)) return e.key;
+    }
   }
-  return null;
+  return Operator.values[_hash('op$phone') % Operator.values.length];
 }
 
 const msgPhoneLength = 'Nomor Handphone Minimal 9, Maksimal 13 Numerik';
-const msgPhoneNotFound = 'Nomor Handphone Tidak Ditemukan, Cek Kembali Nomor Handphone Anda';
 
-String? validatePhone(String phone) {
-  if (!_digits(phone) || phone.length < 9 || phone.length > 13) return msgPhoneLength;
-  if (detectOperator(phone) == null) return msgPhoneNotFound;
-  return null;
-}
+/// Demo: nomor HP bebas (cukup angka, tidak kosong).
+String? validatePhone(String phone) => _digits(phone) ? null : msgPhoneLength;
 
 // ───────────────────────── Pulsa & Paket Data ─────────────────────────
 
@@ -117,13 +116,9 @@ const plnTokenNominals = [20000, 50000, 100000, 200000, 500000, 1000000, 5000000
 const plnTokenAdmin = 2500;
 const plnBillAdmin = 1000;
 const msgPlnShort = 'Nomor Pelanggan yang Anda Masukkan Kurang';
-const msgPlnNotFound = 'ID Pelanggan Tidak Ditemukan, Cek Kembali ID Pelanggan Anda';
 
-String? validatePlnId(String id) {
-  if (!_digits(id) || id.length < 11) return msgPlnShort;
-  if (id.length > 12 || id.startsWith('000')) return msgPlnNotFound;
-  return null;
-}
+/// Demo: ID pelanggan bebas (cukup angka, tidak kosong).
+String? validatePlnId(String id) => _digits(id) ? null : msgPlnShort;
 
 class PlnCustomer {
   const PlnCustomer(this.id, this.name, this.tariff);
@@ -213,13 +208,9 @@ const pdamRegions = [
 ];
 const pdamAdmin = 1000;
 const msgPdamShort = 'ID Pelanggan yang Anda Masukkan Kurang';
-const msgPdamNotFound = 'ID Pelanggan tidak ditemukan, cek kembali id pelanggan anda';
 
-String? validatePdamId(String id) {
-  if (!_digits(id) || id.length < 6) return msgPdamShort;
-  if (id.length > 20 || id.startsWith('000')) return msgPdamNotFound;
-  return null;
-}
+/// Demo: ID pelanggan bebas (cukup angka, tidak kosong).
+String? validatePdamId(String id) => _digits(id) ? null : msgPdamShort;
 
 class PdamMonth {
   const PdamMonth({
@@ -279,13 +270,9 @@ PdamBill pdamBill(String region, String id, {DateTime? now}) {
 const bpjsIuranPerPeserta = 51000;
 const bpjsAdmin = 2500;
 const msgBpjsInvalid = 'Nomor Virtual Account yang Anda Masukkan Salah';
-const msgBpjsPaid = 'Tagihan sudah dibayar';
 
-String? validateBpjsVa(String va) {
-  if (!_digits(va) || va.length != 16 || !va.startsWith('88888')) return msgBpjsInvalid;
-  if (va.endsWith('0000')) return msgBpjsPaid;
-  return null;
-}
+/// Demo: nomor VA bebas (cukup angka, tidak kosong).
+String? validateBpjsVa(String va) => _digits(va) ? null : msgBpjsInvalid;
 
 class BpjsBill {
   const BpjsBill({required this.va, required this.name, required this.participants, required this.months});

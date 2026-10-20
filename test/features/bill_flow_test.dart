@@ -58,13 +58,13 @@ void main() {
     expect(s.accountById('simpeda').balance, 1000000000 - packagesFor(Operator.telkomsel).first.price - paketAdmin);
   });
 
-  testWidgets('nomor HP operator tak dikenal memunculkan pop-up', (t) async {
+  testWidgets('demo: nomor HP bebas (operator tak dikenal) tetap memunculkan nama akun', (t) async {
     await pumpApp(t, initial: '/bill/ewallet/gopay');
     await settle(t);
-    await _type(t, 'field-phone', '070012345678');
+    await _type(t, 'field-phone', '0700123');
     await _tap(t, find.byKey(const ValueKey('amt-100000')), const Duration(milliseconds: 600));
-    await _tap(t, find.text('Lanjut'));
-    expect(find.text(msgPhoneNotFound), findsOneWidget);
+    await _tap(t, find.text('Lanjut'), const Duration(seconds: 2));
+    expect(find.text(ewalletAccountName(EWallet.gopay, '0700123')), findsOneWidget);
   });
 
   testWidgets('E-Wallet GoPay: isi ulang 100.000 → saldo −101.000', (t) async {
@@ -93,12 +93,13 @@ void main() {
     expect(s.accountById('simpeda').balance, 1000000000 - 102500);
   });
 
-  testWidgets('PLN Pascabayar: ID kurang → pop-up', (t) async {
+  testWidgets('PLN Pascabayar: ID bebas (mis. 123) → nama pelanggan muncul', (t) async {
     await pumpApp(t, initial: '/bill/pln/tagihan');
     await settle(t);
-    await _type(t, 'field-pln', '123456789');
-    await _tap(t, find.text('Lanjut'));
-    expect(find.text(msgPlnShort), findsOneWidget);
+    await _type(t, 'field-pln', '123');
+    await _tap(t, find.text('Lanjut'), const Duration(seconds: 2));
+    expect(find.text(msgPlnShort), findsNothing);
+    expect(find.textContaining(plnCustomer('123').name), findsWidgets);
   });
 
   testWidgets('PLN Pascabayar: tagihan → resi Pembayaran PLN', (t) async {
@@ -126,21 +127,19 @@ void main() {
     expect(s.accountById('simpeda').balance, 1000000000 - b.amount - pdamAdmin);
   });
 
-  testWidgets('BPJS: VA salah → pop-up; VA benar 2 bulan → resi', (t) async {
+  testWidgets('BPJS: VA bebas (mis. 1234) 2 bulan → nama peserta → resi', (t) async {
     final s = await pumpApp(t, initial: '/bill/bpjs/kesehatan');
     await settle(t);
     await _tap(t, find.byKey(const ValueKey('field-months')));
     await _tap(t, find.byKey(const ValueKey('month-2')));
-    await _type(t, 'field-va', '1234567890123456');
-    await _tap(t, find.text('Lanjut'));
-    expect(find.text(msgBpjsInvalid), findsOneWidget);
-    await _tap(t, find.text('OK'));
-    await _type(t, 'field-va', '8888801234567890');
+    await _type(t, 'field-va', '1234');
     await _tap(t, find.text('Lanjut'), const Duration(seconds: 2));
+    expect(find.text(msgBpjsInvalid), findsNothing);
     expect(find.text('Total Peserta'), findsOneWidget);
+    expect(find.textContaining(bpjsBill('1234', 2).name), findsWidgets);
     await _confirmAndPay(t);
     expect(find.text('Pembayaran BPJS'), findsOneWidget);
-    final b = bpjsBill('8888801234567890', 2);
+    final b = bpjsBill('1234', 2);
     expect(s.accountById('simpeda').balance, 1000000000 - b.total - bpjsAdmin);
   });
 

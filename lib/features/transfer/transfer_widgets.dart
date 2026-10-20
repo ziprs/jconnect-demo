@@ -137,7 +137,7 @@ class SelectField extends StatelessWidget {
 
 /// Field teks angka (No Rekening).
 class DigitField extends StatelessWidget {
-  const DigitField({super.key, required this.controller, required this.hint, this.maxLength = 16, this.onChanged, this.error = false});
+  const DigitField({super.key, required this.controller, required this.hint, this.maxLength = 20, this.onChanged, this.error = false});
   final TextEditingController controller;
   final String hint;
   final int maxLength;

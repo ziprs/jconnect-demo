@@ -128,13 +128,25 @@ void main() {
     expect(s.accountById('simpeda').balance, 1000000000 - bill.nominal - pkbAdmin);
   });
 
-  testWidgets('PKB: nopol luar Jatim ditolak', (t) async {
+  testWidgets('demo: nopol bebas (luar Jatim) diterima → nama pemilik muncul', (t) async {
     await pumpApp(t, initial: '/pajak/pkb/esamsat/form');
     await settle(t);
     await _tap(t, find.byKey(const ValueKey('esamsat-contoh')), const Duration(milliseconds: 500));
     await _type(t, 'field-nopol-a', 'B');
-    await _tap(t, find.byKey(const ValueKey('esamsat-lanjut')), const Duration(milliseconds: 800));
-    expect(find.text(msgNopolNotJatim), findsOneWidget);
+    await _tap(t, find.byKey(const ValueKey('esamsat-lanjut')), const Duration(seconds: 2));
+    expect(find.text('Identitas Kendaraan'), findsOneWidget);
+    expect(find.text('B 381 H'), findsOneWidget);
+    expect(find.text(pkbBill('B', '381', 'H', now: DateTime.now()).owner), findsOneWidget);
+  });
+
+  testWidgets('menu Pajak hanya PBB & PKB', (t) async {
+    await pumpApp(t, initial: '/pajak');
+    await settle(t);
+    expect(find.byKey(const ValueKey('pajak-PBB')), findsOneWidget);
+    expect(find.byKey(const ValueKey('pajak-PKB')), findsOneWidget);
+    for (final l in ['PDL', 'Uji Kir', 'Retribusi Parkir', 'MPN']) {
+      expect(find.byKey(ValueKey('pajak-$l')), findsNothing, reason: l);
+    }
   });
 
   testWidgets('PBB: pilih sebagian periode → hanya periode terpilih ditagih; resi pakai judul bagian, tanpa §', (t) async {

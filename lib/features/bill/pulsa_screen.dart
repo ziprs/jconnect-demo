@@ -50,8 +50,8 @@ class _PulsaScreenState extends State<PulsaScreen> {
     super.dispose();
   }
 
-  Operator? get _op => _phone.text.length >= 4 ? detectOperator(_phone.text) : null;
-  bool get _showProducts => _op != null && _phone.text.length >= 9;
+  Operator? get _op => detectOperator(_phone.text); // demo: nomor bebas, operator selalu ada
+  bool get _showProducts => _op != null;
   String get _key => widget.paket ? 'paket' : 'pulsa';
   int get _admin => widget.paket ? paketAdmin : pulsaAdmin;
   int get _price => widget.paket ? (_pkg?.price ?? 0) : (_nominal ?? 0);
@@ -145,7 +145,7 @@ class _PulsaScreenState extends State<PulsaScreen> {
                     key: const ValueKey('field-phone'),
                     controller: _phone,
                     keyboardType: TextInputType.phone,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(13)],
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(16)],
                     onChanged: (_) => setState(() {
                       _nominal = null;
                       _pkg = null;
@@ -170,28 +170,12 @@ class _PulsaScreenState extends State<PulsaScreen> {
                 ),
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.only(top: 4, right: 34),
-              child: Text(
-                'Minimal 9 , Maksimal 13 Numerik',
-                textAlign: TextAlign.right,
-                style: AppText.caption.copyWith(color: p.textMuted),
-              ),
-            ),
             AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
               child: !_showProducts
                   ? Column(
                       key: const ValueKey('recent'),
                       children: [
-                        if (_phone.text.length >= 4 && op == null)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 10),
-                            child: Text(
-                              'Operator tidak dikenali — gunakan nomor 08xx yang valid',
-                              style: AppText.caption.copyWith(color: p.danger, fontSize: 11),
-                            ),
-                          ),
                         RecentBills(
                           billerKey: _key,
                           title: 'Pembelian Terakhir',

@@ -104,7 +104,7 @@ class _EwalletFormScreenState extends State<EwalletFormScreen> {
     final phone = _phone.text.trim();
     final pErr = validatePhone(phone);
     if (pErr != null) {
-      await showJcPopup(context, message: pErr == msgPhoneLength ? pErr : msgPhoneNotFound);
+      await showJcPopup(context, message: pErr);
       return;
     }
     final aErr = validateEwalletAmount(_nominal ?? 0);
@@ -168,7 +168,7 @@ class _EwalletFormScreenState extends State<EwalletFormScreen> {
                     key: const ValueKey('field-phone'),
                     controller: _phone,
                     keyboardType: TextInputType.phone,
-                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(13)],
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(16)],
                     onChanged: (_) => setState(() {}),
                     style: AppText.body.copyWith(color: p.text, letterSpacing: 1),
                     decoration: billInputDecoration(p, 'Masukkan Nomor Handphone'),
@@ -180,14 +180,6 @@ class _EwalletFormScreenState extends State<EwalletFormScreen> {
                   child: Icon(Icons.contact_page_outlined, color: p.text, size: 26),
                 ),
               ],
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 4, right: 34),
-              child: Text(
-                'Minimal 9 , Maksimal 13 Numerik',
-                textAlign: TextAlign.right,
-                style: AppText.caption.copyWith(color: p.textMuted),
-              ),
             ),
             const FieldLabel('Jumlah Isi Ulang'),
             AmountGrid(
@@ -217,7 +209,7 @@ class _EwalletFormScreenState extends State<EwalletFormScreen> {
                 style: JcButtonStyle.outline,
                 width: 180,
                 loading: _checking,
-                enabled: _phone.text.length >= 9 && (_nominal ?? 0) > 0,
+                enabled: _phone.text.isNotEmpty && (_nominal ?? 0) > 0,
                 onTap: _next,
               ),
             ),

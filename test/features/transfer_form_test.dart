@@ -22,7 +22,7 @@ void main() {
     expect(find.text('Bagus Santoso'), findsOneWidget);
   });
 
-  testWidgets('nomor terlalu pendek memunculkan pop-up tidak ditemukan', (t) async {
+  testWidgets('demo: nomor bebas (mis. 123) langsung memunculkan nama penerima', (t) async {
     await _openForm(t);
     await t.tap(find.text('Antar Bank Jatim'));
     await settle(t, const Duration(milliseconds: 500));
@@ -30,7 +30,8 @@ void main() {
     await settle(t, const Duration(milliseconds: 500));
     await t.tap(find.text('Lanjut'));
     await settle(t);
-    expect(find.text(TransferRules.msgNotFound), findsOneWidget);
+    expect(find.text(TransferRules.msgNotFound), findsNothing);
+    expect(find.textContaining(TransferRules.resolveName('123', DemoSeed.contacts)), findsWidgets);
   });
 
   testWidgets('rekening sendiri sebagai tujuan ditolak', (t) async {

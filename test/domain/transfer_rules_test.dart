@@ -38,14 +38,14 @@ void main() {
 
   group('validateAccountNumber', () {
     const notFound = 'Nomor Rekening Tidak Ditemukan, Cek Kembali Nomor Rekening Anda';
-    test('terlalu pendek / panjang / awalan 000 ditolak', () {
-      expect(TransferRules.validateAccountNumber('123'), notFound);
-      expect(TransferRules.validateAccountNumber('12345678901234567'), notFound);
-      expect(TransferRules.validateAccountNumber('0001234567'), notFound);
+    test('kosong ditolak', () {
+      expect(TransferRules.validateAccountNumber(''), notFound);
+      expect(TransferRules.validateAccountNumber('  '), notFound);
     });
-    test('10–16 digit lolos', () {
-      expect(TransferRules.validateAccountNumber('1234567888'), isNull);
-      expect(TransferRules.validateAccountNumber('1234567890123456'), isNull);
+    test('demo: nomor apa pun lolos (pendek / panjang / awalan 000)', () {
+      for (final n in ['1', '123', '0001234567', '1234567888', '12345678901234567890']) {
+        expect(TransferRules.validateAccountNumber(n), isNull, reason: n);
+      }
     });
   });
 

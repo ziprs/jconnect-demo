@@ -39,15 +39,6 @@ class PbbArgs {
 const _pajakItems = <(String, IconData, String?)>[
   ('PBB', Icons.home_work_outlined, '/pajak/pbb'),
   ('PKB', Icons.directions_car_outlined, '/pajak/pkb'),
-  ('PDL', Icons.percent_rounded, null),
-  ('Uji Kir', Icons.fact_check_outlined, null),
-  ('Retribusi Parkir', Icons.local_parking_rounded, null),
-  ('Retribusi Pasar', Icons.storefront_outlined, null),
-  ('Retribusi Sampah', Icons.delete_outline_rounded, null),
-  ('Retribusi Pariwisata', Icons.photo_outlined, null),
-  ('Retribusi e-Setoran', Icons.volunteer_activism_outlined, null),
-  ('Retribusi IMB', Icons.apartment_outlined, null),
-  ('MPN', Icons.send_outlined, null),
 ];
 
 /// Ubin abu bergaya 3D untuk sub-menu Pajak.
@@ -96,6 +87,7 @@ class PajakMenuScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
             decoration: cardDeco(p, radius: 18),
             child: Wrap(
+              alignment: WrapAlignment.center, // hanya PBB & PKB
               runSpacing: 14,
               children: [
                 for (final (i, (label, icon, route)) in _pajakItems.indexed)
@@ -374,7 +366,7 @@ class _PbbFormScreenState extends State<PbbFormScreen> {
               key: const ValueKey('field-nop'),
               controller: _nop,
               keyboardType: TextInputType.number,
-              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(18)],
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(24)],
               onChanged: (_) => setState(() {}),
               style: AppText.body.copyWith(color: p.text, letterSpacing: 1),
               decoration: billInputDecoration(p, 'Masukkan NOP'),
@@ -714,7 +706,7 @@ class _EsamsatFormScreenState extends State<EsamsatFormScreen> {
         validateNopol(_a.text, _b.text, _c.text) ??
         validateEngine(_mesin.text.trim()) ??
         validateNik(_nik.text.trim()) ??
-        (_hp.text.trim().length < 9 || _hp.text.trim().length > 13 ? 'Nomor Handphone Minimal 9, Maksimal 13 Numerik' : null) ??
+        (_hp.text.trim().isEmpty ? 'Nomor Handphone wajib diisi' : null) ??
         validateEmail(_email.text.trim());
     if (err != null) {
       await showJcPopup(context, message: err);
