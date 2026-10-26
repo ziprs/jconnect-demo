@@ -65,6 +65,19 @@ flutter build apk --release                   # → build/app/outputs/flutter-ap
 - **Android**: salin APK ke HP demo lalu pasang (izinkan "sumber tidak dikenal"). Build rilis tidak meminta izin INTERNET.
 - **iPhone**: buka `ios/Runner.xcworkspace` di Xcode → Signing & Capabilities → pilih Team. Dengan Apple ID gratis, aplikasi **kedaluwarsa tiap 7 hari** dan harus dipasang ulang. Dengan akun Apple Developer ($99/th), masa berlakunya 1 tahun dan bisa didistribusikan lewat TestFlight.
 
+## Windows (Setup.exe / portable)
+File .exe Flutter hanya bisa dibuat di Windows. Build berjalan otomatis di GitHub Actions (`.github/workflows/windows.yml`, server `windows-latest`) setiap kali ada push ke `main` atau `feat/windows`. Bisa juga dijalankan manual: tab Actions → *Build Windows* → *Run workflow*. Hasilnya ada di Artifacts **JConnect-Demo-Windows**:
+- `JConnect-Demo-Setup-vX.Y.Z.exe`: installer **offline**, tanpa hak admin. Dipasang per pengguna di `%LOCALAPPDATA%\Programs\JConnect Demo`, lengkap dengan ikon Desktop dan Start Menu. Runtime VC++ sudah ikut di folder aplikasi, jadi tidak perlu instalasi lain.
+- `JConnect-Demo-Portable-vX.Y.Z.zip`: tanpa instal. Ekstrak, lalu jalankan `JConnectDemo.exe`.
+
+Perilaku di Windows (`lib/desktop/`, `windows/runner/main.cpp`):
+- Aplikasi tampil **layar penuh tanpa bingkai jendela**. Latarnya hijau JConnect dengan "HP" 412×915 di tengah yang membesar mengikuti tinggi layar, lengkap dengan status bar tiruan (jam, sinyal, baterai). Untuk jendela biasa, pakai shortcut Start Menu *JConnect Demo (jendela biasa)* atau argumen `--windowed`.
+- **Keyboard di layar**: muncul saat kolom isian aktif. Kolom nomor membuka papan angka, kolom teks membuka QWERTY. Tahan ⌫ untuk menghapus semua isi kolom. Keyboard fisik tetap bisa dipakai. Ini supaya monitor/laptop sentuh tanpa keyboard tetap bisa dipakai.
+- Mouse bisa menggeser layar seperti jari, dan scrollbar disembunyikan.
+- Hanya satu instans yang berjalan: klik ikon lagi akan memunculkan jendela yang sudah terbuka. Layar juga tidak meredup selama aplikasi terbuka.
+- **Keluar**: Alt+F4, atau Panel Petugas → **Tutup Aplikasi** (tombol ini hanya ada di Windows).
+- Uji tampilan desktop di Mac tanpa Windows: `flutter test test_tools/desktop_shot_test.dart --update-goldens` menghasilkan PNG 1920×1080 di `test_tools/shots/desktop_*.png`.
+
 ## Alat bantu
 - `test_tools/shot_test.dart`: merender layar dengan font dan gambar asli ke PNG untuk dibandingkan dengan Figma, contohnya:
   `FLUTTER_ROOT=/opt/homebrew/share/flutter flutter test test_tools/shot_test.dart --update-goldens --dart-define=ROUTE=/home --dart-define=NAME=home`
@@ -77,5 +90,6 @@ lib/data       data seed fiktif
 lib/state      DemoStore (saldo, mutasi, favorit, pengaturan), TransferFlow, IdleWatcher, reset
 lib/motion     Pressable, Odometer, StaggerIn, TiltCard, Confetti, CheckDraw, LockUnlock, ReceiptPrint, Sfx
 lib/features   splash, login, home, transfer, receipt, history, staff
+lib/desktop    mode Windows: bingkai HP, status bar tiruan, keyboard di layar
 lib/theme      token warna (hijau aktif; merah & emas disiapkan) + tipografi Plus Jakarta Sans
 ```

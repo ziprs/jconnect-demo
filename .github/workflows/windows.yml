@@ -1,0 +1,72 @@
+# Build JConnect Demo untuk Windows: Setup.exe (installer) + ZIP portable.
+# Hasil: tab Actions → run → Artifacts "JConnect-Demo-Windows".
+name: Build Windows
+
+on:
+  push:
+    branches: [main, feat/windows]
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.7
+          channel: stable
+          cache: true
+
+      - name: Versi dari pubspec
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (Select-String -Path pubspec.yaml -Pattern '^version:\s*([0-9.]+)').Matches[0].Groups[1].Value
+          "app=$v" >> $env:GITHUB_OUTPUT
+
+      - run: flutter pub get
+
+      - run: flutter build windows --release
+
+      - name: Sertakan runtime VC++ (tanpa instal terpisah di PC tujuan)
+        shell: pwsh
+        run: |
+          $dst = "build/windows/x64/runner/Release"
+          foreach ($f in "msvcp140.dll", "msvcp140_1.dll", "msvcp140_2.dll", "vcruntime140.dll", "vcruntime140_1.dll") {
+            Copy-Item "$env:WINDIR\System32\$f" $dst
+          }
+          Get-ChildItem $dst | Format-Table Name, Length
+
+      - name: Installer (Inno Setup)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.app }}" windows\installer\jconnect_demo.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: ZIP portable
+        shell: pwsh
+        run: |
+          $name = "JConnect-Demo-Portable-v${{ steps.ver.outputs.app }}"
+          New-Item -ItemType Directory -Force "build/portable/$name" | Out-Null
+          Copy-Item -Recurse "build/windows/x64/runner/Release/*" "build/portable/$name"
+          Compress-Archive -Path "build/portable/$name" -DestinationPath "build/installer/$name.zip"
+
+      - name: Uji jalan (aplikasi hidup 15 dtk tanpa crash)
+        shell: pwsh
+        run: |
+          $p = Start-Process "build/windows/x64/runner/Release/JConnectDemo.exe" -ArgumentList "--windowed" -PassThru
+          Start-Sleep -Seconds 15
+          if ($p.HasExited) { Write-Error "Aplikasi berhenti (exit $($p.ExitCode))"; exit 1 }
+          Stop-Process -Id $p.Id -Force
+          Write-Host "OK: aplikasi berjalan 15 detik"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JConnect-Demo-Windows
+          path: build/installer/*
+          retention-days: 30

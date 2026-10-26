@@ -1,8 +1,12 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import 'desktop/desktop_mode.dart';
+import 'desktop/onscreen_keyboard.dart';
+import 'desktop/phone_frame.dart';
 import 'motion/sfx.dart';
 import 'router.dart';
 import 'state/bill_flow.dart';
@@ -54,16 +58,25 @@ class _JConnectDemoAppState extends State<JConnectDemoApp> {
             debugShowCheckedModeBanner: false,
             theme: buildTheme(AppPalette.of(v.$1)),
             routerConfig: _router,
+            // Desktop: geser dengan mouse seperti jari, tanpa scrollbar (terasa seperti HP).
+            scrollBehavior: DesktopMode.enabled
+                ? const MaterialScrollBehavior().copyWith(dragDevices: PointerDeviceKind.values.toSet(), scrollbars: false)
+                : null,
             // default: ikon status bar gelap (layar berlatar putih); Beranda menimpanya dengan putih
-            builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
-              child: Stack(
-                children: [
-                  IdleWatcher(router: _router, child: child ?? const SizedBox()),
-                  const DemoBadge(),
-                ],
-              ),
-            ),
+            builder: (context, child) {
+              final desktop = DesktopMode.enabled;
+              final page = child ?? const SizedBox();
+              final app = AnnotatedRegion<SystemUiOverlayStyle>(
+                value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+                child: Stack(
+                  children: [
+                    IdleWatcher(router: _router, child: desktop ? KeyboardHost(child: page) : page),
+                    const DemoBadge(),
+                  ],
+                ),
+              );
+              return desktop ? PhoneFrame(child: app) : app;
+            },
           );
         },
       ),

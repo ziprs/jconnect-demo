@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../desktop/desktop_mode.dart';
 import '../../motion/pressable.dart';
 import '../../state/demo_reset.dart';
 import '../../state/bill_flow.dart';
@@ -234,6 +237,25 @@ class _Panel extends StatelessWidget {
             ],
           ),
         ),
+        if (DesktopMode.enabled) ...[
+          section('APLIKASI'),
+          Pressable(
+            onTap: () async {
+              final ok = await showJcPopup(context, message: 'Tutup aplikasi JConnect Demo?', primaryLabel: 'Ya, Tutup', secondaryLabel: 'Batal');
+              if (ok == true) exit(0);
+            },
+            child: card(
+              Row(
+                children: [
+                  Icon(Icons.power_settings_new_rounded, color: p.danger),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text('Tutup Aplikasi', style: AppText.bodyBold.copyWith(color: p.danger))),
+                  Text('Alt+F4', style: AppText.label.copyWith(color: p.textMuted)),
+                ],
+              ),
+            ),
+          ),
+        ],
         section('INFO'),
         card(
           Text(
