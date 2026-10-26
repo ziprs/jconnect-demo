@@ -23,7 +23,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   HANDLE single_instance =
       ::CreateMutexW(nullptr, TRUE, L"JConnectDemo.SingleInstance");
   if (single_instance && ::GetLastError() == ERROR_ALREADY_EXISTS) {
-    if (HWND existing = ::FindWindowW(nullptr, L"JConnect Demo")) {
+    if (HWND existing = ::FindWindowW(L"FLUTTER_RUNNER_WIN32_WINDOW", L"JConnect Demo")) {
       ::ShowWindow(existing, SW_RESTORE);
       ::SetForegroundWindow(existing);
     }
@@ -54,7 +54,11 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   if (wcsstr(command_line, L"--windowed") == nullptr) {
     HWND hwnd = window.GetHandle();
     MONITORINFO monitor_info = {sizeof(monitor_info)};
-    ::GetMonitorInfo(::MonitorFromWindow(hwnd, MONITOR_DEFAULTTOPRIMARY),
+    // Monitor tempat kursor/sentuhan terakhir (mis. monitor sentuh yang
+    // dipakai membuka ikon), bukan selalu monitor utama.
+    POINT cursor = {0, 0};
+    ::GetCursorPos(&cursor);
+    ::GetMonitorInfo(::MonitorFromPoint(cursor, MONITOR_DEFAULTTOPRIMARY),
                      &monitor_info);
     const RECT& r = monitor_info.rcMonitor;
     ::SetWindowLongPtr(hwnd, GWL_STYLE, WS_POPUP | WS_CLIPCHILDREN);

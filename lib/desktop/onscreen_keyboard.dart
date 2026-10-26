@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -45,11 +46,28 @@ class _KeyboardHostState extends State<KeyboardHost> {
     setState(() {
       _target = next;
       if (next != null) _numericShown = _isNumeric(next);
-      _shift =
-          next != null &&
-          next.widget.textCapitalization != TextCapitalization.none &&
-          next.textEditingValue.text.isEmpty;
+      _shift = next != null && _autoShift(next);
     });
+  }
+
+  /// Huruf besar otomatis sesuai textCapitalization kolom (seperti keyboard HP).
+  static bool _autoShift(EditableTextState s) {
+    final v = s.textEditingValue;
+    final caret = v.selection.isValid ? v.selection.start : v.text.length;
+    final before = v.text.substring(0, caret);
+    return switch (s.widget.textCapitalization) {
+      TextCapitalization.characters => true,
+      TextCapitalization.words => before.isEmpty || before.endsWith(' '),
+      TextCapitalization.sentences =>
+        before.trim().isEmpty || RegExp(r'[.!?]\s+$').hasMatch(before),
+      TextCapitalization.none => false,
+    };
+  }
+
+  void _syncShift() {
+    final s = _live;
+    final next = s != null && _autoShift(s);
+    if (next != _shift) setState(() => _shift = next);
   }
 
   EditableTextState? get _live => (_target?.mounted ?? false) ? _target : null;
@@ -79,7 +97,7 @@ class _KeyboardHostState extends State<KeyboardHost> {
         selection: TextSelection.collapsed(offset: sel.start + text.length),
       ),
     );
-    if (_shift) setState(() => _shift = false);
+    _syncShift();
   }
 
   void _backspace() {
@@ -101,9 +119,13 @@ class _KeyboardHostState extends State<KeyboardHost> {
         selection: TextSelection.collapsed(offset: before.length),
       );
     });
+    _syncShift();
   }
 
-  void _clear() => _edit((v, sel) => TextEditingValue.empty);
+  void _clear() {
+    _edit((v, sel) => TextEditingValue.empty);
+    _syncShift();
+  }
 
   void _done() {
     final s = _live;
@@ -122,13 +144,36 @@ class _KeyboardHostState extends State<KeyboardHost> {
       tween: Tween(end: visible ? padHeight : 0),
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOutCubic,
+      // Setelah keyboard naik penuh, gulir agar kolom aktif tidak tertutup
+      // (viewInsets tiruan tidak memicu didChangeMetrics milik EditableText).
+      onEnd: () {
+        final s = _live;
+        if (s != null) s.bringIntoView(s.textEditingValue.selection.extent);
+      },
       builder: (context, h, _) {
         final mq = MediaQuery.of(context);
         return Stack(
           children: [
             MediaQuery(
               data: mq.copyWith(viewInsets: mq.viewInsets.copyWith(bottom: h)),
-              child: widget.child,
+              // Di Windows bawaan Flutter melepas fokus pada SETIAP sentuhan di
+              // luar kolom (termasuk mulai menggeser). Samakan dengan HP: sentuhan
+              // jari tidak menutup keyboard; klik mouse tetap menutup.
+              child: Actions(
+                actions: {
+                  EditableTextTapOutsideIntent:
+                      CallbackAction<EditableTextTapOutsideIntent>(
+                        onInvoke: (i) {
+                          final touch =
+                              i.pointerDownEvent.kind ==
+                              PointerDeviceKind.touch;
+                          if (!touch) i.focusNode.unfocus();
+                          return null;
+                        },
+                      ),
+                },
+                child: widget.child,
+              ),
             ),
             if (h > 0)
               Positioned(

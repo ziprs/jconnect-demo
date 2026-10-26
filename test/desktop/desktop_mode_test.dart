@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:jconnect_demo/app.dart';
@@ -122,6 +124,37 @@ void main() {
     }
     expect(_field(t).controller.text, 'Pajak');
     await settle(t); // animasi hasil pencarian selesai
+  });
+
+  testWidgets('desktop: kolom huruf kapital (Nomor Mesin) tetap kapital tiap huruf', (t) async {
+    await pumpDesktop(t, '/pajak/pkb/esamsat/form');
+    await t.tap(find.byKey(const ValueKey('field-mesin')));
+    await settle(t, const Duration(milliseconds: 400));
+    for (final c in ['M', 'H', '1']) {
+      await t.tap(find.descendant(of: find.byType(KeyboardHost), matching: find.text(c)).last);
+      await t.pump();
+    }
+    final f = t.widget<EditableText>(find.descendant(of: find.byKey(const ValueKey('field-mesin')), matching: find.byType(EditableText)));
+    expect(f.controller.text, 'MH1');
+    await settle(t);
+  });
+
+  testWidgets('desktop Windows: sentuhan jari di luar kolom tidak menutup keyboard, klik mouse menutup', (t) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    await pumpDesktop(t, '/menu');
+    await t.tap(find.byKey(const ValueKey('menu-search')));
+    await settle(t, const Duration(milliseconds: 400));
+    expect(find.text('spasi'), findsOneWidget);
+    // Jari menyentuh judul layar → keyboard tetap.
+    await t.tapAt(t.getCenter(find.text('Menu Utama')));
+    await settle(t, const Duration(milliseconds: 400));
+    expect(find.text('spasi'), findsOneWidget);
+    // Klik mouse di tempat yang sama → keyboard tertutup (perilaku desktop).
+    await t.tapAt(t.getCenter(find.text('Menu Utama')), kind: PointerDeviceKind.mouse);
+    await settle(t, const Duration(milliseconds: 400));
+    expect(find.text('spasi'), findsNothing);
+    await settle(t);
+    debugDefaultTargetPlatformOverride = null;
   });
 
   testWidgets('HP (bukan desktop): tanpa bingkai & tanpa keyboard tiruan', (
