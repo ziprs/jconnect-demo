@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'desktop/desktop_mode.dart';
+import 'desktop/fullscreen_canvas.dart';
 import 'desktop/onscreen_keyboard.dart';
 import 'desktop/phone_frame.dart';
 import 'motion/sfx.dart';
@@ -18,7 +19,13 @@ import 'theme/app_theme.dart';
 import 'widgets/demo_badge.dart';
 
 class JConnectDemoApp extends StatefulWidget {
-  const JConnectDemoApp({super.key, required this.store, this.initialLocation = '/', this.flow, this.bill});
+  const JConnectDemoApp({
+    super.key,
+    required this.store,
+    this.initialLocation = '/',
+    this.flow,
+    this.bill,
+  });
   final DemoStore store;
   final TransferFlow? flow;
   final BillFlow? bill;
@@ -29,7 +36,9 @@ class JConnectDemoApp extends StatefulWidget {
 }
 
 class _JConnectDemoAppState extends State<JConnectDemoApp> {
-  late final GoRouter _router = buildRouter(initialLocation: widget.initialLocation);
+  late final GoRouter _router = buildRouter(
+    initialLocation: widget.initialLocation,
+  );
   late final TransferFlow _flow = widget.flow ?? TransferFlow();
   late final BillFlow _bill = widget.bill ?? BillFlow();
 
@@ -60,22 +69,33 @@ class _JConnectDemoAppState extends State<JConnectDemoApp> {
             routerConfig: _router,
             // Desktop: geser dengan mouse seperti jari, tanpa scrollbar (terasa seperti HP).
             scrollBehavior: DesktopMode.enabled
-                ? const MaterialScrollBehavior().copyWith(dragDevices: PointerDeviceKind.values.toSet(), scrollbars: false)
+                ? const MaterialScrollBehavior().copyWith(
+                    dragDevices: PointerDeviceKind.values.toSet(),
+                    scrollbars: false,
+                  )
                 : null,
             // default: ikon status bar gelap (layar berlatar putih); Beranda menimpanya dengan putih
             builder: (context, child) {
               final desktop = DesktopMode.enabled;
               final page = child ?? const SizedBox();
               final app = AnnotatedRegion<SystemUiOverlayStyle>(
-                value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+                value: SystemUiOverlayStyle.dark.copyWith(
+                  statusBarColor: Colors.transparent,
+                ),
                 child: Stack(
                   children: [
-                    IdleWatcher(router: _router, child: desktop ? KeyboardHost(child: page) : page),
+                    IdleWatcher(
+                      router: _router,
+                      child: desktop ? KeyboardHost(child: page) : page,
+                    ),
                     const DemoBadge(),
                   ],
                 ),
               );
-              return desktop ? PhoneFrame(child: app) : app;
+              if (!desktop) return app;
+              return DesktopMode.fullscreen
+                  ? FullscreenCanvas(child: app)
+                  : PhoneFrame(child: app);
             },
           );
         },

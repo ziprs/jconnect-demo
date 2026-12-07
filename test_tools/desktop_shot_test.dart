@@ -37,15 +37,24 @@ Future<void> _wait(WidgetTester t, int ms) async {
 }
 
 void main() {
+  final full = Platform.environment['FULL'] == '1';
+  final pre = full ? 'full' : 'desktop';
   for (final (name, route, tapKey) in [
-    ('desktop_home', '/home', null),
-    ('desktop_pulsa_kb', '/bill/pulsa', 'num'),
-    ('desktop_menu_kb', '/menu', 'menu-search'),
+    ('${pre}_home', '/home', null),
+    ('${pre}_pulsa_kb', '/bill/pulsa', 'num'),
+    ('${pre}_menu_kb', '/menu', 'menu-search'),
+    if (full) ...[
+      ('${pre}_login', '/login', null),
+      ('${pre}_transfer', '/transfer', null),
+      ('${pre}_qris', '/qris', null),
+      ('${pre}_pajak', '/pajak', null),
+    ],
   ]) {
     testWidgets(name, (t) async {
       Sfx.forceMute = true;
       TiltCard.sensorsEnabled = false;
       DesktopMode.debugOverride = true;
+      DesktopMode.fullscreen = full;
       await t.runAsync(_loadFonts);
       t.view.physicalSize = const Size(1920, 1080);
       t.view.devicePixelRatio = 1;
